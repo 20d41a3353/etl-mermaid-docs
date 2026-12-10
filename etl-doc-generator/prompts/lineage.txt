@@ -1,0 +1,1 @@
+Trace each dataset from source through variable assignments, column transformations, joins and aggregation to outputs. Explain SQL predicates, MERGE matching and write modes if present. Identify Spark actions, lazy operations, partitioning and persistence. Distinguish runtime-resolved names from literals. Do not invent schema keys. Cite evidence and note unresolved lineage.

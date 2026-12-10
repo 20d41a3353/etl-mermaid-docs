@@ -1,4 +1,4 @@
-name: Generate ETL documentation
+name: Generate ETL documentation with local AI
 on:
   push:
     branches: [main]
@@ -8,6 +8,15 @@ on:
       - 'etl-doc-generator/**'
       - '.github/workflows/generate-diagrams.yml'
   workflow_dispatch:
+    inputs:
+      pipeline:
+        description: 'Pipeline stem (blank = all)'
+        required: false
+        default: 'CBS_Balance'
+      force:
+        description: 'Regenerate AI output even if unchanged'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -17,13 +26,40 @@ jobs:
   generate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python etl-doc-generator/analyzer.py
-      - name: Commit documentation
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/ollama-install.sh
+          sh /tmp/ollama-install.sh
+          if ! curl -fsS http://127.0.0.1:11434/api/tags; then
+            OLLAMA_HOST=127.0.0.1:11434 nohup ollama serve >/tmp/ollama.log 2>&1 &
+          fi
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Pull model
+        run: |
+          model=$(python -c 'import json; print(json.load(open("etl-doc-generator/config.json"))["ai"]["model"])')
+          ollama pull "$model"
+      - name: Static analysis and diagrams
+        run: python etl-doc-generator/analyzer.py
+      - name: AI algorithm generation
+        env:
+          PIPELINE: ${{ inputs.pipeline }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [[ -n "$PIPELINE" ]]; then args+=(--pipeline "$PIPELINE"); fi
+          if [[ "$FORCE" == true ]]; then args+=(--force); fi
+          python etl-doc-generator/ai_algorithm.py "${args[@]}"
+      - name: Commit generated documentation
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

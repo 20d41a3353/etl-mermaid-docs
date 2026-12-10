@@ -1,0 +1,1 @@
+Identify actual entry points, invocation order, parameters, called common functions and their behavior. Separate unused definitions from reachable code; flag unresolved dynamic calls. Explain initialization, branches, loops, exception paths and termination. Return concise evidence-backed notes with file and line references. Do not infer business intent from filenames alone.
