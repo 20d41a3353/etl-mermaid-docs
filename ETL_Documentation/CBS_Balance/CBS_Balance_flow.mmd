@@ -1,0 +1,24 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["CBS_Balance.py"]
+    OP1["aggregate: F.count"]
+    N0 --> OP1
+    OP2["aggregate: F.sum"]
+    OP1 --> OP2
+    OP3["aggregate: agg"]
+    OP2 --> OP3
+    OP4["aggregate: final_df.groupBy"]
+    OP3 --> OP4
+    OP5["read: load"]
+    OP4 --> OP5
+    OP6["select: df_mapped.select"]
+    OP5 --> OP6
+    OP7["select: final_result_df.select"]
+    OP6 --> OP7
+    OP8["select: select"]
+    OP7 --> OP8
+    OP9["write: out_stream.write"]
+    OP8 --> OP9
+    OP10["write: save"]
+    OP9 --> OP10
+    OP10 --> END(["Pipeline End"])

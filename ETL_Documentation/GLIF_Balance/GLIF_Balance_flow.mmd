@@ -1,0 +1,76 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["GLIF_Balance.py"]
+    OP1["aggregate: agg"]
+    N0 --> OP1
+    OP2["aggregate: combined_df.groupBy"]
+    OP1 --> OP2
+    OP3["aggregate: count"]
+    OP2 --> OP3
+    OP4["aggregate: df_validated.groupBy"]
+    OP3 --> OP4
+    OP5["aggregate: df_with_signed_amount.groupBy"]
+    OP4 --> OP5
+    OP6["aggregate: dl_df.groupBy"]
+    OP5 --> OP6
+    OP7["aggregate: groupBy"]
+    OP6 --> OP7
+    OP8["aggregate: result_net1.groupBy"]
+    OP7 --> OP8
+    OP9["aggregate: sum"]
+    OP8 --> OP9
+    OP10["cache: df_final_schema.cache"]
+    OP9 --> OP10
+    OP11["cache: df_gl_balance_final.cache"]
+    OP10 --> OP11
+    OP12["filter: df_raw.filter"]
+    OP11 --> OP12
+    OP13["filter: df_validated_branch.filter"]
+    OP12 --> OP13
+    OP14["filter: df_validated_currency.where"]
+    OP13 --> OP14
+    OP15["filter: filter"]
+    OP14 --> OP15
+    OP16["filter: new_result.filter"]
+    OP15 --> OP16
+    OP17["join: df_final_schema.join"]
+    OP16 --> OP17
+    OP18["join: df_gl_balance_final.join"]
+    OP17 --> OP18
+    OP19["join: df_valid_branches.join"]
+    OP18 --> OP19
+    OP20["join: df_valid_currency.join"]
+    OP19 --> OP20
+    OP21["join: join"]
+    OP20 --> OP21
+    OP22["read: load"]
+    OP21 --> OP22
+    OP23["select: balance_df.select"]
+    OP22 --> OP23
+    OP24["select: branch_list.select"]
+    OP23 --> OP24
+    OP25["select: currency_list.select"]
+    OP24 --> OP25
+    OP26["select: df_converted.select"]
+    OP25 --> OP26
+    OP27["select: df_gl.select"]
+    OP26 --> OP27
+    OP28["select: df_mapped.select"]
+    OP27 --> OP28
+    OP29["select: final_aggregated_df.select"]
+    OP28 --> OP29
+    OP30["select: gl_yesterday.select"]
+    OP29 --> OP30
+    OP31["select: master_cgl_list.select"]
+    OP30 --> OP31
+    OP32["select: processed_df.select"]
+    OP31 --> OP32
+    OP33["select: provision_file_type.select"]
+    OP32 --> OP33
+    OP34["select: select"]
+    OP33 --> OP34
+    OP35["write: out_stream.write"]
+    OP34 --> OP35
+    OP36["write: save"]
+    OP35 --> OP36
+    OP36 --> END(["Pipeline End"])

@@ -1,0 +1,8 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["GLIF_EXTRACT.py"]
+    OP1["filter: filter"]
+    N0 --> OP1
+    OP2["read: load"]
+    OP1 --> OP2
+    OP2 --> END(["Pipeline End"])

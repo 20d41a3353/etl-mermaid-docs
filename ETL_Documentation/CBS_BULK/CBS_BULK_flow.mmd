@@ -1,0 +1,32 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["CBS_BULK.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: agg"]
+    OP1 --> OP2
+    OP3["aggregate: count"]
+    OP2 --> OP3
+    OP4["aggregate: df_raw_datalake.groupBy"]
+    OP3 --> OP4
+    OP5["aggregate: file_count_df.agg"]
+    OP4 --> OP5
+    OP6["aggregate: unmatched_files.count"]
+    OP5 --> OP6
+    OP7["filter: comparison_df.filter"]
+    OP6 --> OP7
+    OP8["join: join"]
+    OP7 --> OP8
+    OP9["read: load"]
+    OP8 --> OP9
+    OP10["select: control_file_master_df.select"]
+    OP9 --> OP10
+    OP11["select: select"]
+    OP10 --> OP11
+    OP12["select: transformed_df.select"]
+    OP11 --> OP12
+    OP13["write: out_stream.write"]
+    OP12 --> OP13
+    OP14["write: save"]
+    OP13 --> OP14
+    OP14 --> END(["Pipeline End"])

@@ -1,0 +1,8 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["CNTR_summary.py"]
+    OP1["select: result_df.select"]
+    N0 --> OP1
+    OP2["select: summary_df.select"]
+    OP1 --> OP2
+    OP2 --> END(["Pipeline End"])

@@ -1,0 +1,12 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["Precheck_Pipeline.py"]
+    OP1["filter: delta_df.filter"]
+    N0 --> OP1
+    OP2["read: load"]
+    OP1 --> OP2
+    OP3["select: select"]
+    OP2 --> OP3
+    OP4["write: f.write"]
+    OP3 --> OP4
+    OP4 --> END(["Pipeline End"])

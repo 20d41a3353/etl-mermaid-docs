@@ -1,0 +1,38 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["PL_Transfer_Maker.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: agg"]
+    OP1 --> OP2
+    OP3["aggregate: df_with_all_branches.groupBy"]
+    OP2 --> OP3
+    OP4["aggregate: df_with_circle.groupBy"]
+    OP3 --> OP4
+    OP5["aggregate: df_without_circle.groupBy"]
+    OP4 --> OP5
+    OP6["aggregate: transaction_balance.groupBy"]
+    OP5 --> OP6
+    OP7["cache: df_gl_balance_final.cache"]
+    OP6 --> OP7
+    OP8["filter: df_gl.filter"]
+    OP7 --> OP8
+    OP9["filter: filter"]
+    OP8 --> OP9
+    OP10["join: df_gl_balance_final.join"]
+    OP9 --> OP10
+    OP11["read: load"]
+    OP10 --> OP11
+    OP12["select: df_gl.select"]
+    OP11 --> OP12
+    OP13["select: df_with_all_PL.select"]
+    OP12 --> OP13
+    OP14["select: df_with_circle.select"]
+    OP13 --> OP14
+    OP15["select: df_without_circle.select"]
+    OP14 --> OP15
+    OP16["select: res.select"]
+    OP15 --> OP16
+    OP17["select: select"]
+    OP16 --> OP17
+    OP17 --> END(["Pipeline End"])

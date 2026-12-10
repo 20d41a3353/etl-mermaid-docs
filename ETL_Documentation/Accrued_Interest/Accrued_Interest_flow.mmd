@@ -1,0 +1,46 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["Accrued_Interest.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: agg"]
+    OP1 --> OP2
+    OP3["aggregate: groupBy"]
+    OP2 --> OP3
+    OP4["aggregate: raw_df.count"]
+    OP3 --> OP4
+    OP5["aggregate: result_df.count"]
+    OP4 --> OP5
+    OP6["cache: head_cgl_map.cache"]
+    OP5 --> OP6
+    OP7["cache: head_df.cache"]
+    OP6 --> OP7
+    OP8["cache: result_df.cache"]
+    OP7 --> OP8
+    OP9["filter: filter"]
+    OP8 --> OP9
+    OP10["filter: head_cgl_map.filter"]
+    OP9 --> OP10
+    OP11["join: head_cgl_map.join"]
+    OP10 --> OP11
+    OP12["join: head_df.join"]
+    OP11 --> OP12
+    OP13["join: interbank_memo_cgl_map.join"]
+    OP12 --> OP13
+    OP14["join: join"]
+    OP13 --> OP14
+    OP15["join: parsed_df.join"]
+    OP14 --> OP15
+    OP16["join: result_df.join"]
+    OP15 --> OP16
+    OP17["read: load"]
+    OP16 --> OP17
+    OP18["select: accr_int_interbank.select"]
+    OP17 --> OP18
+    OP19["select: final_summary_df.select"]
+    OP18 --> OP19
+    OP20["select: head_cgl_map.select"]
+    OP19 --> OP20
+    OP21["select: select"]
+    OP20 --> OP21
+    OP21 --> END(["Pipeline End"])

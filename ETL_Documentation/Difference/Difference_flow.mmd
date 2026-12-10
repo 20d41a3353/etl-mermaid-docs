@@ -1,0 +1,48 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["Difference.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: agg"]
+    OP1 --> OP2
+    OP3["aggregate: count"]
+    OP2 --> OP3
+    OP4["aggregate: final_df.groupBy"]
+    OP3 --> OP4
+    OP5["aggregate: nested_summary.groupBy"]
+    OP4 --> OP5
+    OP6["aggregate: sum"]
+    OP5 --> OP6
+    OP7["aggregate: union_df.groupBy"]
+    OP6 --> OP7
+    OP8["cache: df_split.cache"]
+    OP7 --> OP8
+    OP9["cache: final_df.cache"]
+    OP8 --> OP9
+    OP10["filter: df_validated_branch.filter"]
+    OP9 --> OP10
+    OP11["filter: filter"]
+    OP10 --> OP11
+    OP12["join: df_raw.join"]
+    OP11 --> OP12
+    OP13["join: final_df.join"]
+    OP12 --> OP13
+    OP14["read: load"]
+    OP13 --> OP14
+    OP15["select: cgl_list.select"]
+    OP14 --> OP15
+    OP16["select: df_cbs.select"]
+    OP15 --> OP16
+    OP17["select: df_gl.select"]
+    OP16 --> OP17
+    OP18["select: df_prev.select"]
+    OP17 --> OP18
+    OP19["select: final_df.select"]
+    OP18 --> OP19
+    OP20["select: select"]
+    OP19 --> OP20
+    OP21["select: summary.select"]
+    OP20 --> OP21
+    OP22["write: save"]
+    OP21 --> OP22
+    OP22 --> END(["Pipeline End"])

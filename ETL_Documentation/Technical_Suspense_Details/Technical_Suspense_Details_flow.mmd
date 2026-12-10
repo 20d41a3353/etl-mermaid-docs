@@ -1,0 +1,34 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["Technical_Suspense_Details.py"]
+    OP1["aggregate: agg"]
+    N0 --> OP1
+    OP2["aggregate: batch_df.groupBy"]
+    OP1 --> OP2
+    OP3["aggregate: journal_df.groupBy"]
+    OP2 --> OP3
+    OP4["aggregate: unbalanced_journals.groupBy"]
+    OP3 --> OP4
+    OP5["cache: base_df.cache"]
+    OP4 --> OP5
+    OP6["cache: unbalanced_batches_df.cache"]
+    OP5 --> OP6
+    OP7["cache: unbalanced_journals_df.cache"]
+    OP6 --> OP7
+    OP8["filter: base_df.filter"]
+    OP7 --> OP8
+    OP9["filter: filter"]
+    OP8 --> OP9
+    OP10["filter: unbalanced_batches_df.filter"]
+    OP9 --> OP10
+    OP11["filter: unbalanced_journals_df.filter"]
+    OP10 --> OP11
+    OP12["join: unbalanced_journals.join"]
+    OP11 --> OP12
+    OP13["read: load"]
+    OP12 --> OP13
+    OP14["select: select"]
+    OP13 --> OP14
+    OP15["write: save"]
+    OP14 --> OP15
+    OP15 --> END(["Pipeline End"])

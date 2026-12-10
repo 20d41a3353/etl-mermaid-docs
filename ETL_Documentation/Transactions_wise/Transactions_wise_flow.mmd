@@ -1,0 +1,16 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["Transactions_wise.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: GLIF_TXNS.groupBy"]
+    OP1 --> OP2
+    OP3["aggregate: agg"]
+    OP2 --> OP3
+    OP4["read: load"]
+    OP3 --> OP4
+    OP5["select: select"]
+    OP4 --> OP5
+    OP6["write: save"]
+    OP5 --> OP6
+    OP6 --> END(["Pipeline End"])

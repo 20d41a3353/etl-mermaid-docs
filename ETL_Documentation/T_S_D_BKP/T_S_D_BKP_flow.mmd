@@ -1,0 +1,32 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["T_S_D_BKP.py"]
+    OP1["aggregate: agg"]
+    N0 --> OP1
+    OP2["aggregate: base_df.groupBy"]
+    OP1 --> OP2
+    OP3["aggregate: batch_df.groupBy"]
+    OP2 --> OP3
+    OP4["aggregate: batch_report_df.count"]
+    OP3 --> OP4
+    OP5["aggregate: journal_df.groupBy"]
+    OP4 --> OP5
+    OP6["aggregate: journal_report_df.count"]
+    OP5 --> OP6
+    OP7["cache: cache"]
+    OP6 --> OP7
+    OP8["filter: branch_df.filter"]
+    OP7 --> OP8
+    OP9["filter: branch_ts_df.filter"]
+    OP8 --> OP9
+    OP10["filter: filter"]
+    OP9 --> OP10
+    OP11["filter: source_df.filter"]
+    OP10 --> OP11
+    OP12["read: load"]
+    OP11 --> OP12
+    OP13["select: select"]
+    OP12 --> OP13
+    OP14["write: save"]
+    OP13 --> OP14
+    OP14 --> END(["Pipeline End"])

@@ -1,0 +1,24 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["BGL_pipeline.py"]
+    OP1["aggregate: agg"]
+    N0 --> OP1
+    OP2["aggregate: groupBy"]
+    OP1 --> OP2
+    OP3["aggregate: parsed_df.count"]
+    OP2 --> OP3
+    OP4["aggregate: sum"]
+    OP3 --> OP4
+    OP5["cache: parsed_df.cache"]
+    OP4 --> OP5
+    OP6["cache: summary_df.cache"]
+    OP5 --> OP6
+    OP7["read: load"]
+    OP6 --> OP7
+    OP8["select: file_df.select"]
+    OP7 --> OP8
+    OP9["select: select"]
+    OP8 --> OP9
+    OP10["write: save"]
+    OP9 --> OP10
+    OP10 --> END(["Pipeline End"])

@@ -1,0 +1,58 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["GLIF_data_transfer.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: agg"]
+    OP1 --> OP2
+    OP3["aggregate: df_5_base.groupBy"]
+    OP2 --> OP3
+    OP4["aggregate: df_5_final.count"]
+    OP3 --> OP4
+    OP5["aggregate: opening_balance_df.groupBy"]
+    OP4 --> OP5
+    OP6["aggregate: sum"]
+    OP5 --> OP6
+    OP7["cache: base_df.cache"]
+    OP6 --> OP7
+    OP8["cache: closing_balance_df.cache"]
+    OP7 --> OP8
+    OP9["cache: opening_balance_df.cache"]
+    OP8 --> OP9
+    OP10["filter: base_df.filter"]
+    OP9 --> OP10
+    OP11["filter: filter"]
+    OP10 --> OP11
+    OP12["filter: fwd_base_df.filter"]
+    OP11 --> OP12
+    OP13["filter: rule_78_base.filter"]
+    OP12 --> OP13
+    OP14["join: base_df.join"]
+    OP13 --> OP14
+    OP15["join: final_df.join"]
+    OP14 --> OP15
+    OP16["join: join"]
+    OP15 --> OP16
+    OP17["read: load"]
+    OP16 --> OP17
+    OP18["select: circle_profit.select"]
+    OP17 --> OP18
+    OP19["select: df_5_final.select"]
+    OP18 --> OP19
+    OP20["select: df_78_final.select"]
+    OP19 --> OP20
+    OP21["select: df_circle_final.select"]
+    OP20 --> OP21
+    OP22["select: df_converted.select"]
+    OP21 --> OP22
+    OP23["select: df_general_final.select"]
+    OP22 --> OP23
+    OP24["select: interest_date.select"]
+    OP23 --> OP24
+    OP25["select: opening_balance_df.select"]
+    OP24 --> OP25
+    OP26["select: select"]
+    OP25 --> OP26
+    OP27["write: save"]
+    OP26 --> OP27
+    OP27 --> END(["Pipeline End"])

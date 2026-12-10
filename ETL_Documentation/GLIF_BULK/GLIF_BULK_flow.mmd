@@ -1,0 +1,28 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["GLIF_BULK.py"]
+    OP1["aggregate: agg"]
+    N0 --> OP1
+    OP2["aggregate: count"]
+    OP1 --> OP2
+    OP3["aggregate: df_raw.groupBy"]
+    OP2 --> OP3
+    OP4["aggregate: unmatched_files.count"]
+    OP3 --> OP4
+    OP5["filter: comparison_df.filter"]
+    OP4 --> OP5
+    OP6["join: join"]
+    OP5 --> OP6
+    OP7["read: load"]
+    OP6 --> OP7
+    OP8["select: control_file_master_df.select"]
+    OP7 --> OP8
+    OP9["select: select"]
+    OP8 --> OP9
+    OP10["select: transformed_df.select"]
+    OP9 --> OP10
+    OP11["write: out_stream.write"]
+    OP10 --> OP11
+    OP12["write: save"]
+    OP11 --> OP12
+    OP12 --> END(["Pipeline End"])

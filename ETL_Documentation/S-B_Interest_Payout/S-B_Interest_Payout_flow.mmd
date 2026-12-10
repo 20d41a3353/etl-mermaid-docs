@@ -1,0 +1,6 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["S-B_Interest_Payout.py"]
+    OP1["aggregate: records.count"]
+    N0 --> OP1
+    OP1 --> END(["Pipeline End"])

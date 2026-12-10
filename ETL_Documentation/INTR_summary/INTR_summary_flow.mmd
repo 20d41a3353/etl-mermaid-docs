@@ -1,0 +1,10 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["INTR_summary.py"]
+    OP1["read: spark.read.jdbc"]
+    N0 --> OP1
+    OP2["select: result_df.select"]
+    OP1 --> OP2
+    OP3["select: summary_df.select"]
+    OP2 --> OP3
+    OP3 --> END(["Pipeline End"])

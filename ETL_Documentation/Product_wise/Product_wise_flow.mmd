@@ -1,0 +1,30 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["Product_wise.py"]
+    OP1["aggregate: F.sum"]
+    N0 --> OP1
+    OP2["aggregate: agg"]
+    OP1 --> OP2
+    OP3["aggregate: filtered_df.groupBy"]
+    OP2 --> OP3
+    OP4["cache: BOR_data.cache"]
+    OP3 --> OP4
+    OP5["cache: INV_data.cache"]
+    OP4 --> OP5
+    OP6["cache: filtered_df.cache"]
+    OP5 --> OP6
+    OP7["cache: final_df.cache"]
+    OP6 --> OP7
+    OP8["join: circle_mapped_df.join"]
+    OP7 --> OP8
+    OP9["join: transformed_df.join"]
+    OP8 --> OP9
+    OP10["read: load"]
+    OP9 --> OP10
+    OP11["select: cgl_dict.select"]
+    OP10 --> OP11
+    OP12["select: select"]
+    OP11 --> OP12
+    OP13["write: save"]
+    OP12 --> OP13
+    OP13 --> END(["Pipeline End"])

@@ -1,0 +1,30 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["GL_BALANCE_AVERAGE.py"]
+    OP1["aggregate: balance_df.count"]
+    N0 --> OP1
+    OP2["aggregate: today_gl_df.count"]
+    OP1 --> OP2
+    OP3["cache: balance_df.cache"]
+    OP2 --> OP3
+    OP4["cache: today_gl_df.cache"]
+    OP3 --> OP4
+    OP5["cache: yester_avg_gl.cache"]
+    OP4 --> OP5
+    OP6["filter: filter"]
+    OP5 --> OP6
+    OP7["join: final_df.join"]
+    OP6 --> OP7
+    OP8["join: today_gl_df.join"]
+    OP7 --> OP8
+    OP9["read: load"]
+    OP8 --> OP9
+    OP10["select: df_converted.select"]
+    OP9 --> OP10
+    OP11["select: select"]
+    OP10 --> OP11
+    OP12["select: today_gl_df.select"]
+    OP11 --> OP12
+    OP13["write: save"]
+    OP12 --> OP13
+    OP13 --> END(["Pipeline End"])

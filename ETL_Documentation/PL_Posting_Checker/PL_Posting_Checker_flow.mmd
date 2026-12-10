@@ -1,0 +1,8 @@
+flowchart TD
+    START(["Pipeline Start"])
+    START --> N0["PL_Posting_Checker.py"]
+    OP1["read: load"]
+    N0 --> OP1
+    OP2["select: source_df.select"]
+    OP1 --> OP2
+    OP2 --> END(["Pipeline End"])
