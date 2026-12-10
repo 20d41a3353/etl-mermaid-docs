@@ -1,90 +1,67 @@
-name: Generate Mermaid Diagrams
+
+name: ETL Documentation Generator
 
 on:
   push:
     branches:
       - main
     paths:
-      - "src/Scripts/**/*.py"
-      - "common/**/*.py"
+      - 'src/Scripts/**'
+      - 'etl-doc-generator/**'
+      - '.github/workflows/etl-documentation.yml'
+
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: etl-documentation-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build-diagrams:
+  generate-documentation:
+    name: Analyze ETL Pipelines
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      - name: Detect changed Python files and generate diagrams
-        shell: bash
+      - name: Verify Source Directory
         run: |
-          set -euo pipefail
+          test -d src/Scripts || {
+            echo "ERROR: src/Scripts directory not found"
+            exit 1
+          }
 
-          EXISTING_MMDS=$(find docs/diagrams -type f -name "*.mmd" 2>/dev/null || true)
-          FULL_SCAN=0
-
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            FULL_SCAN=1
-          elif [ -z "$EXISTING_MMDS" ]; then
-            FULL_SCAN=1
-          elif [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
-            FULL_SCAN=1
-          fi
-
-          if [ "$FULL_SCAN" -eq 1 ]; then
-            TARGET_PY=$(git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" || true)
-          else
-            CHANGED_PY=$(git diff --name-only --diff-filter=ACMR "${{ github.event.before }}..${{ github.sha }}" -- "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" ":!docs/diagrams/**" || true)
-            if [ -z "$CHANGED_PY" ]; then
-              echo "No relevant Python files changed."
-              exit 0
-            fi
-
-            if printf "%s\n" "$CHANGED_PY" | grep -qE "common/"; then
-              TARGET_PY=$(
-                {
-                  printf "%s\n" "$CHANGED_PY"
-                  git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" || true
-                } | sort -u | sed '/^$/d'
-              )
-            else
-              TARGET_PY="$CHANGED_PY"
-            fi
-          fi
-
-          if [ -z "$TARGET_PY" ]; then
-            echo "No Python files found in src/Scripts or common."
-            exit 0
-          fi
-
-          echo "Generating diagrams for:"
-          printf "%s\n" "$TARGET_PY"
-          python scripts/generate_mermaid.py --common-dir common docs/diagrams $TARGET_PY
-
-      - name: Commit generated diagrams
-        shell: bash
+      - name: Run ETL Analyzer
         run: |
-          set -euo pipefail
+          python etl-doc-generator/analyzer.py
 
-          git status --short
-          if [ -z "$(git status --porcelain docs/diagrams)" ]; then
-            echo "No diagram changes to commit."
-            exit 0
-          fi
+      - name: Check Generated Documentation
+        run: |
+          test -d ETL_Documentation
+          find ETL_Documentation -type f -print
 
+      - name: Commit Documentation
+        run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/diagrams
-          git commit -m "docs: update Mermaid diagrams [skip ci]"
-          git push
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add ETL_Documentation/
+
+          if git diff --cached --quiet; then
+            echo "No documentation changes detected."
+          else
+            git commit -m "docs: regenerate ETL documentation"
+            git push
+          fi
