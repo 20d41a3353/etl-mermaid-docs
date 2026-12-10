@@ -1,67 +1,34 @@
-
-name: ETL Documentation Generator
-
+name: Generate ETL documentation
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'src/Scripts/**'
+      - 'common/**'
       - 'etl-doc-generator/**'
-      - '.github/workflows/etl-documentation.yml'
-
+      - '.github/workflows/generate-diagrams.yml'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
-  group: etl-documentation-${{ github.ref }}
+  group: etl-docs-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
-  generate-documentation:
-    name: Analyze ETL Pipelines
+  generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Verify Source Directory
+      - run: python etl-doc-generator/analyzer.py
+      - name: Commit documentation
         run: |
-          test -d src/Scripts || {
-            echo "ERROR: src/Scripts directory not found"
-            exit 1
-          }
-
-      - name: Run ETL Analyzer
-        run: |
-          python etl-doc-generator/analyzer.py
-
-      - name: Check Generated Documentation
-        run: |
-          test -d ETL_Documentation
-          find ETL_Documentation -type f -print
-
-      - name: Commit Documentation
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add ETL_Documentation/
-
-          if git diff --cached --quiet; then
-            echo "No documentation changes detected."
-          else
-            git commit -m "docs: regenerate ETL documentation"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ETL_Documentation
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: regenerate ETL documentation'
             git push
           fi
