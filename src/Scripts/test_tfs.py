@@ -39,7 +39,7 @@ from common.logger import setup_logger
 
 BASE_HDFS = get_hdfs_base()
 spark = create_spark_session("CBS - Bulk Data PIPELINE", BASE_HDFS)
-spark.conf.set("spark.sql.debug.maxToStringFields", "10000")   
+spark.conf.set("spark.sql.debug.maxToStringFields", "1000")   
 
 
 date_format = "%d-%m-%Y"
