@@ -108,7 +108,7 @@ result_df = df.withColumn(
    regexp_replace(col("no_date_name"), "[0-9]", "[0-9]")
 )
 # 4. Clean up trailing/leading underscores or double underscores left by date removal (Optional but Recommended)
-# This handles cases where 'Name_20230101_123' becomes 'Name__123'
+# This handles cases where 'N' becomes 'Name__123'
 final_df = result_df.withColumn(
    "pattern",
    regexp_replace(col("pattern"), "_{2,}", "_") # Fix double underscores
