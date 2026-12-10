@@ -31,9 +31,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          EXISTING_MMDS=$(find docs/diagrams -type f -name "*.mmd" 2>/dev/null || true)
+          if [ ! -f "scripts/generate_mermaid.py" ]; then
+            echo "Error: scripts/generate_mermaid.py not found in $(pwd)" >&2
+            exit 1
+          fi
 
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$EXISTING_MMDS" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+          EXISTING_MMDS=$(find docs/diagrams -type f -name "*.mmd" 2>/dev/null || true)
+          FULL_SCAN=0
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FULL_SCAN=1
+          elif [ -z "$EXISTING_MMDS" ]; then
+            FULL_SCAN=1
+          elif [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            FULL_SCAN=1
+          fi
+
+          if [ "$FULL_SCAN" -eq 1 ]; then
             TARGET_PY=$(git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" || true)
           else
             CHANGED_PY=$(git diff --name-only --diff-filter=ACMR "${{ github.event.before }}..${{ github.sha }}" -- "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" ":!docs/diagrams/**" || true)
@@ -41,11 +55,13 @@ jobs:
               echo "No relevant Python files changed."
               exit 0
             fi
-            if printf "%%s\n" "$CHANGED_PY" | grep -qE "^common/"; then
+
+            if printf "%s\n" "$CHANGED_PY" | grep -qE "^common/"; then
               TARGET_PY=$(
                 {
-                  printf "%%s\n" "$CHANGED_PY"
-                  git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" || trueecho                 } | sort -u | sed '/$/d'
+                  printf "%s\n" "$CHANGED_PY"
+                  git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" || true
+                } | sort -u | sed '/^$/d'
               )
             else
               TARGET_PY="$CHANGED_PY"
@@ -58,7 +74,7 @@ jobs:
           fi
 
           echo "Generating diagrams for:"
-          printf "%%s\n" "$TARGET_PY"
+          printf "%s\n" "$TARGET_PY"
           python scripts/generate_mermaid.py --common-dir common docs/diagrams $TARGET_PY
 
       - name: Commit generated diagrams
