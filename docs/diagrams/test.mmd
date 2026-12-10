@@ -1,0 +1,237 @@
+---
+references:
+  - "File: /app/Scripts/Accrued_Interest.py"
+  - "File: /app/common/batch_journal_id.py"
+  - "File: /app/common/branch_util.py"
+  - "File: /app/common/cgl_suspense_report.py"
+  - "File: /app/common/cgl_suspense_tracker.py"
+  - "File: /app/common/check_monthend.py"
+  - "File: /app/common/constants.py"
+  - "File: /app/common/createSpark.py"
+  - "File: /app/common/create_path_if_not_exists.py"
+  - "File: /app/common/dateUtil.py"
+  - "File: /app/common/date_converter.py"
+  - "File: /app/common/difference__migration.py"
+  - "File: /app/common/fileUtil.py"
+  - "File: /app/common/glif_balance_migration.py"
+  - "File: /app/common/listPatterns.py"
+  - "File: /app/common/logger.py"
+  - "File: /app/common/log_etl_modified.py"
+  - "File: /app/common/pattern.py"
+  - "File: /app/common/PPF_FCNB.py"
+  - "File: /app/common/Precheck.py"
+  - "File: /app/common/processRun.py"
+  - "File: /app/common/process_run_id.py"
+  - "File: /app/common/properties.py"
+  - "File: /app/common/provision.py"
+  - "File: /app/common/read_write_delete_datalake.py"
+  - "File: /app/common/read_write_oracle.py"
+  - "File: /app/common/sql_deletion.py"
+  - "File: /app/common/utilites.py"
+generationTime: 2026-12-10T03:18:38.797Z
+---
+classDiagram
+    namespace Scripts {
+        class AccruedInterest {
+            <<module>>
+            +main(spark, hdfs, etl_date, process_run_id) void
+            +read_oracle(spark, query_or_table)
+        }
+        class ListPatterns {
+            <<module>>
+        }
+    }
+
+    namespace Common {
+        class BatchJournalId {
+            <<module>>
+            +get_batch_id(spark) int
+            +get_journal_id(spark) int
+        }
+        class BranchUtil {
+            <<module>>
+            +get_drill_down_branch_mapping(spark)
+        }
+        class CglSuspenseReport {
+            <<module>>
+            +cgl_suspense_report_fun(spark, hdfs_base, date_str) void
+        }
+        class CglSuspenseTracker {
+            <<module>>
+            +suspense_tracker(spark, base_hdfs, etl_date) void
+            +suspense_track(spark, base_hdfs, today) void
+        }
+        class CheckMonthEnd {
+            <<module>>
+            +check_MonthEnd() bool
+            +check_MonthEnd_minus1() bool
+            +check_Previous_MonthEnd() date
+            +check_year_end(spark) bool
+        }
+        class Process {
+            <<enumeration>>
+            +int GLIF_PIPELINE$
+            +int DIFFERENCE_PIPELINE$
+            +int ACCRUED_INTEREST$
+        }
+        class CreateSpark {
+            <<module>>
+            +create_spark_session(app_name, hdfs_url)
+        }
+        class CreatePathIfNotExists {
+            <<module>>
+            +create_path_if_not_exists(spark, path, permission) void
+        }
+        class DateUtil {
+            <<module>>
+            +get_etl_date(spark) date
+            +get_user_date(spark) date
+            +get_fincore_date(spark, field_name) date
+        }
+        class DateConverter {
+            <<module>>
+            +get_date_formats(value, offset) dict
+        }
+        class DifferenceMigration {
+            <<module>>
+            +run_difference_migration(spark, dt, run_id, process_run_id) bool
+        }
+        class FileUtil {
+            <<module>>
+            +files_to_read(spark, type)
+            +paths_for_read(type, date, today_str) dict
+            +tables_to_read(type) dict
+            +file_processing_paths(spark, type) dict
+            +write_csv_with_filename(df, output_dir, filename) void
+        }
+        class GlifBalanceMigration {
+            <<module>>
+            +run_glif_migration(spark, dt, run_id, process_run_id) bool
+        }
+        class Logger {
+            <<module>>
+            +setup_logger(app_name, date, run_id)
+        }
+        class LogEtl {
+            <<module>>
+            +log_etl(spark, process_run_id, stage, status) void
+        }
+        class Pattern {
+            <<module>>
+            +read_patterns(spark, all_paths)
+            +is_valid_glob(fs, Path, path_pattern) bool
+        }
+        class PpfFcnb {
+            <<module>>
+            +ppf_postings(df)
+            +monthend_posting(dl_df, fcnb_cgl_df, fcnb_currency, currency_list, posting_date_str)
+            +trickel_feed_func(spark, hdfs_base, etl_date) void
+            +get_financial_month(frequency, value)
+        }
+        class Precheck {
+            <<module>>
+            +run_currency_precheck(spark, etl_date, run_id) bool
+        }
+        class ProcessRun {
+            <<module>>
+            +normalize_date(date_str) String
+            +get_run_id(spark, date, process_id) int
+            +get_process_run_id(spark, process_id, date) int
+        }
+        class ProcessRunId {
+            <<module>>
+            +get_process_id_by_name(spark, process_name) int
+        }
+        class Properties {
+            <<module>>
+            +get_oracle_properties() dict
+            +get_jdbc_url() String
+            +get_hdfs_base() String
+            +get_kafka_ip() String
+        }
+        class Provision {
+            <<module>>
+            +process_provision_data(spark, run_id, batch_id)
+            +reverse_provision(spark, transactions)
+        }
+        class ReadWriteDeleteDatalake {
+            <<module>>
+            +delete_hdfs_path(spark, hdfs_path) bool
+        }
+        class ReadWriteOracle {
+            <<module>>
+            +read_oracle(spark, query)
+            +write_oracle(dataframe, table)
+            +overwrite_oracle(dataframe, table)
+            +update_oracle(spark, query) void
+            +delete_table_data_by_query(spark, sql_query) void
+        }
+        class SqlDeletion {
+            <<module>>
+            +delete_table_data_by_query(spark, sql_query) void
+        }
+        class Utilites {
+            <<module>>
+            +create_hdfs_dir(spark, hdfs_path, logger) bool
+        }
+    }
+
+    AccruedInterest ..> Properties : configuration
+    AccruedInterest ..> DateUtil : ETL date
+    AccruedInterest ..> ProcessRun : process run ID
+    AccruedInterest ..> Process : process constant
+    AccruedInterest ..> LogEtl : stage logging
+    AccruedInterest ..> FileUtil : report output
+    AccruedInterest ..> CreatePathIfNotExists : ensure output directory
+    AccruedInterest ..> ReadWriteOracle : Oracle access
+
+    ListPatterns ..> FileUtil : paths and file patterns
+    ListPatterns ..> Pattern : validate paths
+    ListPatterns ..> Logger : logging
+    ListPatterns ..> DateUtil : ETL date
+    ListPatterns ..> ProcessRun : run ID
+
+    BranchUtil ..> ReadWriteOracle : Oracle access
+    CglSuspenseReport ..> DateConverter : date formatting
+    CglSuspenseReport ..> ReadWriteOracle : transaction query
+    CglSuspenseReport ..> FileUtil : report output
+    CglSuspenseTracker ..> DateConverter : date formatting
+    CglSuspenseTracker ..> ProcessRun : process run ID
+    CglSuspenseTracker ..> FileUtil : paths and tables
+    CglSuspenseTracker ..> ReadWriteOracle : Oracle access
+    CglSuspenseTracker ..> SqlDeletion : rerun cleanup
+
+    CheckMonthEnd ..> CreateSpark : Spark session
+    CheckMonthEnd ..> DateUtil : ETL date
+    CheckMonthEnd ..> Properties : HDFS configuration
+
+    DateUtil ..> Properties : JDBC configuration
+    DifferenceMigration ..> FileUtil : Delta paths and tables
+    DifferenceMigration ..> Properties : Oracle configuration
+    DifferenceMigration ..> LogEtl : migration status
+    DifferenceMigration ..> Logger : logging
+
+    GlifBalanceMigration ..> FileUtil : Delta paths and tables
+    GlifBalanceMigration ..> Properties : Oracle configuration
+    GlifBalanceMigration ..> LogEtl : migration status
+    GlifBalanceMigration ..> Logger : logging
+
+    LogEtl ..> Properties : Kafka configuration
+    LogEtl ..> ReadWriteOracle : stage record write
+    Pattern ..> CreateSpark : Spark and Hadoop access
+
+    Precheck ..> Properties : Oracle configuration
+    Precheck ..> Logger : logging
+    ProcessRun ..> Properties : JDBC configuration
+    ProcessRunId ..> Properties : JDBC configuration
+    Provision ..> FileUtil : file paths
+    Provision ..> ReadWriteOracle : Oracle access
+    Provision ..> BatchJournalId : batch ID
+    Provision ..> CheckMonthEnd : prior month end
+
+    ReadWriteOracle ..> Properties : Oracle connection
+    SqlDeletion ..> Properties : Oracle connection
+    CreatePathIfNotExists ..> Utilites : HDFS directory operations
+    PpfFcnb ..> ReadWriteOracle : Oracle access
+    PpfFcnb ..> FileUtil : report and file output
+    PpfFcnb ..> DateConverter : date formatting
