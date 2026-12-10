@@ -1,0 +1,830 @@
+# Source-derived algorithm
+
+Lexical outline; function definitions are not executions. Conditions and expressions are referenced rather than copied to avoid exposing literals.
+
+## src/Scripts/Difference.py
+
+- L3: ImportFrom
+- L4: ImportFrom
+- L5: ImportFrom
+- L6: Import
+- L7: ImportFrom
+- L8: ImportFrom
+- L9: Import
+- L10: Import
+- L11: ImportFrom
+- L12: ImportFrom
+- L13: ImportFrom
+- L14: ImportFrom
+- L16: ImportFrom
+- L17: ImportFrom
+- L18: ImportFrom
+- L19: ImportFrom
+- L20: ImportFrom
+- L21: ImportFrom
+- L22: ImportFrom
+- L23: ImportFrom
+- L24: ImportFrom
+- L25: ImportFrom
+- L26: ImportFrom
+- L27: ImportFrom
+- L28: ImportFrom
+- L29: ImportFrom
+- L32: FunctionDef main
+  - L34: Try
+    - L35: Assign get_hdfs_base
+    - L37: Assign create_spark_session
+    - L40: Expr spark.conf.set
+    - L41: Expr spark.conf.set
+    - L42: Expr spark.conf.set
+    - L43: Expr spark.conf.set
+    - L44: Expr spark.conf.set
+    - L46: Assign get_etl_date
+    - L48: Expr print
+    - L49: Assign timedelta
+    - L50: Assign today.strftime
+    - L51: Expr print
+    - L52: Assign 
+    - L53: Assign get_process_run_id, len
+    - L54: Assign get_run_id
+    - L55: Assign setup_logger
+    - L56: Expr log_etl
+    - L57: Expr logger.info
+    - L60: Assign today.strftime
+    - L61: Assign today.strftime
+    - L63: Assign yesterday.strftime
+    - L64: Assign paths_for_read
+    - L66: Assign 
+    - L67: Assign 
+    - L68: Assign 
+    - L69: Assign 
+    - L70: Expr logger.info
+    - L71: Expr logger.info
+    - L72: Expr logger.info
+    - L73: Expr logger.info
+    - L76: Assign tables_to_read
+    - L77: Assign 
+    - L78: Assign 
+    - L79: Assign 
+    - L81: Expr print
+    - L83: Assign today.strftime
+    - L84: If condition (see source)
+      - L85: Expr log_etl
+      - L86: Try
+        - L87: Assign get_oracle_properties
+        - L89: Assign 
+        - L90: Assign 
+        - L91: Assign 
+        - L92: Assign 
+        - L93: Assign spark._sc._gateway.jvm.java.sql.DriverManager.getConnection
+        - L95: Assign 
+        - L98: Expr conn.setAutoCommit
+        - L99: Assign conn.createStatement
+        - L100: Expr print
+        - L101: Expr statement.execute
+        - L102: Expr conn.commit
+        - L103: Expr logger.info
+        - L104: Expr log_etl
+      - L105: Exception handler
+        - L106: Expr logger.error
+        - L107: Expr log_etl
+        - L108: Expr spark.stop
+        - L109: Expr sys.exit
+      - L111: Try
+        - L112: Expr log_etl
+        - L113: Assign DeltaTable.forPath
+        - L114: Expr delta_table.delete
+        - L115: Expr log_etl
+      - L116: Exception handler
+        - L117: Expr logger.info
+        - L118: Expr log_etl
+        - L119: Expr log_etl
+        - L120: Expr log_etl
+        - L121: Expr spark.stop
+        - L122: Expr sys.exit
+    - L127: Assign 
+    - L128: Try
+      - L129: Expr log_etl
+      - L131: Assign spark.read.format().load().filter, spark.read.format().load, col, spark.read.format
+      - L132: Assign 
+      - L133: Assign df_gl.select, col().cast().alias, col().alias, col().cast, col, col
+    - L135: Exception handler
+      - L136: Expr logger.warning
+      - L137: Expr log_etl
+      - L138: Try
+        - L139: Expr log_etl
+        - L140: Assign 
+        - L143: Assign read_oracle
+      - L145: Exception handler
+        - L146: Expr logger.critical
+        - L147: Expr log_etl
+        - L148: Assign spark.createDataFrame
+        - L149: Expr logger.info
+        - L150: Expr spark.stop
+        - L151: Expr sys.exit
+    - L153: Assign df_gl.select().withColumn, F.lit().cast, df_gl.select, T.DecimalType, F.lit
+    - L156: Assign 
+    - L157: Try
+      - L159: Expr log_etl
+      - L160: Assign spark.read.format().load().filter, spark.read.format().load, col, spark.read.format
+      - L161: Assign 
+      - L162: Assign df_cbs.select, col().cast().alias, col, col().cast, col
+    - L163: Exception handler
+      - L164: Expr logger.warning
+      - L165: Expr log_etl
+      - L166: Try
+        - L167: Expr log_etl
+        - L168: Assign 
+        - L171: Assign read_oracle
+      - L173: Exception handler
+        - L174: Expr logger.critical
+        - L175: Expr log_etl
+        - L176: Assign spark.createDataFrame
+        - L177: Expr logger.info
+        - L178: Expr spark.stop
+        - L179: Expr sys.exit
+    - L181: Assign df_cbs.select().withColumn, F.lit().cast, df_cbs.select, T.DecimalType, F.lit
+    - L185: Assign df_gl2.unionByName
+    - L186: Assign union_df.groupBy().agg().withColumn().select().filter, union_df.groupBy().agg().withColumn().select, col, union_df.groupBy().agg().withColumn, union_df.groupBy().agg, F.col, F.col, F.sum().alias, F.sum().alias, union_df.groupBy, F.sum, F.sum
+    - L197: Assign 
+    - L198: Try
+      - L199: Expr log_etl
+      - L200: Assign spark.read.format().load().filter, spark.read.format().load, col, spark.read.format
+      - L201: Assign df_prev.select, col().cast().alias, col, col, col().cast, col
+      - L202: Assign 
+    - L204: Exception handler
+      - L205: Expr logger.error
+      - L206: Expr log_etl
+      - L207: Try
+        - L208: Expr log_etl
+        - L209: Assign 
+        - L213: Assign read_oracle
+      - L215: Exception handler
+        - L216: Expr logger.error
+        - L217: Expr log_etl
+        - L218: Assign spark.createDataFrame
+        - L219: Expr logger.info
+        - L220: Expr spark.stop
+    - L222: Assign df_raw.join().withColumn().withColumn().withColumn, F.when().otherwise, df_raw.join().withColumn().withColumn, F.col, when().when().when().otherwise, F.when, df_raw.join().withColumn, F.to_date, when().when().when, F.col, F.lit, df_raw.join, F.coalesce, F.coalesce, F.col, F.lit, F.col, F.lit, when().when, col, col, when, col, col, col().isNull, col
+    - L251: Assign df_joined.withColumn().withColumn().withColumn().withColumn().select, col().alias, df_joined.withColumn().withColumn().withColumn().withColumn, F.to_date, col, df_joined.withColumn().withColumn().withColumn, F.lit, substring, df_joined.withColumn().withColumn, col, substring, df_joined.withColumn, col, substring, col
+    - L271: Expr df_split.cache
+    - L272: Assign F.when().otherwise, F.when().otherwise, F.when().otherwise, F.when().otherwise, F.when().otherwise, F.col, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.substring, F.col, F.col, F.col, F.substring, F.col, F.col, F.col, F.col, F.col, F.when, F.col, F.col, F.col, F.col, F.when, F.col, F.when, F.col, F.col, F.col, F.col, F.when, F.col, F.when, F.col().isin, F.substring, F.col, F.col, F.col, F.col, F.col
+    - L332: Assign 
+    - L333: For
+      - L334: If condition (see source)
+        - L335: Assign when
+      - L334: orelse
+        - L337: Assign head_column.when
+    - L339: Assign head_column.otherwise, F.when().otherwise, F.when, F.col
+    - L343: Assign df_split.withColumn
+    - L344: Expr final_df.show
+    - L350: Try
+      - L351: Expr log_etl
+      - L352: Assign 
+      - L357: Assign read_oracle
+    - L359: Exception handler
+      - L360: Expr logger.error
+      - L361: Expr log_etl
+    - L363: Assign final_df.join, broadcast, cgl_list.select().withColumn, lit, cgl_list.select, col().alias, col
+    - L370: Assign df_validated_branch.filter().select, df_validated_branch.filter, col().isNotNull, col
+    - L387: Expr final_df.cache
+    - L389: Try
+      - L390: Expr log_etl
+      - L391: Expr write_oracle
+      - L392: If condition (see source)
+        - L393: Expr logger.info
+        - L394: Expr log_etl
+      - L392: orelse
+        - L396: Expr log_etl
+        - L397: Expr logger.info
+      - L398: If condition (see source)
+        - L399: Expr logger.info
+        - L400: Expr log_etl
+      - L398: orelse
+        - L402: Expr logger.info
+        - L403: Expr log_etl
+      - L404: If condition (see source)
+        - L405: Expr logger.info
+        - L406: Expr log_etl
+      - L404: orelse
+        - L408: Expr logger.info
+        - L409: Expr log_etl
+      - L410: Expr logger.info
+      - L411: Expr log_etl
+      - L412: Expr logger.info
+      - L413: Expr log_etl
+      - L417: Expr log_etl
+    - L419: Exception handler
+      - L420: Expr logger.error
+      - L421: Expr log_etl
+      - L422: If condition (see source)
+        - L424: Expr log_etl
+      - L422: orelse
+        - L426: Expr log_etl
+      - L428: If condition (see source)
+        - L429: Expr log_etl
+      - L428: orelse
+        - L431: Expr log_etl
+      - L432: If condition (see source)
+        - L433: Expr log_etl
+      - L432: orelse
+        - L435: Expr log_etl
+      - L437: Expr log_etl
+      - L438: Expr log_etl
+      - L439: Expr spark.stop
+    - L442: Assign today.strftime
+    - L443: Assign 
+    - L444: Assign 
+    - L445: Assign 
+    - L446: Assign 
+    - L447: Assign 
+    - L448: Expr logger.info
+    - L451: Assign final_df.select, col().cast().alias, concat().cast().alias, col().cast, col().cast, T.DecimalType, col().cast, concat().cast, col, col, col, concat, col, col, col
+    - L452: Expr log_etl
+    - L453: Try
+      - L454: Expr dl_df.write.format().mode().option().save, dl_df.write.format().mode().option, dl_df.write.format().mode, dl_df.write.format
+      - L455: If condition (see source)
+        - L456: Expr logger.info
+        - L457: Expr log_etl
+      - L455: orelse
+        - L459: Expr log_etl
+        - L460: Expr logger.info
+      - L461: If condition (see source)
+        - L462: Expr logger.info
+        - L463: Expr log_etl
+      - L461: orelse
+        - L465: Expr logger.info
+        - L466: Expr log_etl
+      - L467: If condition (see source)
+        - L468: Expr logger.info
+        - L469: Expr log_etl
+      - L467: orelse
+        - L471: Expr logger.info
+        - L472: Expr log_etl
+      - L473: Expr logger.info
+      - L474: Expr log_etl
+      - L475: Expr log_etl
+    - L477: Exception handler
+      - L478: If condition (see source)
+        - L480: Expr log_etl
+      - L478: orelse
+        - L482: Expr log_etl
+      - L484: If condition (see source)
+        - L485: Expr log_etl
+      - L484: orelse
+        - L487: Expr log_etl
+      - L488: If condition (see source)
+        - L489: Expr log_etl
+      - L488: orelse
+        - L491: Expr log_etl
+      - L493: Expr log_etl
+      - L494: Expr log_etl
+      - L495: Expr log_etl
+      - L496: Expr spark.stop
+      - L497: Expr sys.exit
+    - L499: Assign final_df.groupBy().agg().alias, final_df.groupBy().agg, count().alias, sum().alias, final_df.groupBy, count, sum, when().otherwise, when, col
+    - L507: Assign nested_summary.groupBy().agg, collect_list().alias, nested_summary.groupBy, collect_list, struct, col, col, col
+    - L521: Assign summary.select, to_json().alias, to_json, struct, col, col
+    - L525: Assign nested_summary_json.isEmpty, nested_summary_json.collect
+    - L527: Expr nested_summary_json.show
+    - L528: Expr log_etl
+    - L529: Expr log_etl
+    - L530: Expr logger.info
+    - L531: Expr final_df.unpersist
+    - L532: Expr df_split.unpersist
+    - L533: Try
+      - L534: Expr cgl_suspense_report_fun
+    - L535: Exception handler
+      - L536: Expr print
+    - L537: Expr spark.stop
+    - L538: Expr sys.exit
+  - L540: Exception handler
+    - L541: Expr print
+    - L542: Expr log_etl
+    - L543: Expr spark.stop
+    - L544: Expr sys.exit
+- L549: If condition (see source)
+  - L550: Expr main
+
+## common/cgl_suspense_report.py
+
+- L1: Import
+- L2: Import
+- L3: Import
+- L4: Import
+- L5: ImportFrom
+- L6: ImportFrom
+- L7: ImportFrom
+- L8: ImportFrom
+- L26: ImportFrom
+- L27: Import
+- L28: ImportFrom
+- L29: ImportFrom
+- L30: ImportFrom
+- L31: ImportFrom
+- L32: ImportFrom
+- L33: ImportFrom
+- L36: Import
+- L37: ImportFrom
+- L38: Import
+- L39: ImportFrom
+- L56: ImportFrom
+- L64: ImportFrom
+- L65: ImportFrom
+- L66: Import
+- L67: ImportFrom
+- L68: Import
+- L69: Import
+- L70: ImportFrom
+- L71: Import
+- L74: ImportFrom
+- L75: ImportFrom
+- L77: ImportFrom
+- L78: ImportFrom
+- L79: ImportFrom
+- L80: ImportFrom
+- L82: FunctionDef cgl_suspense_report_fun
+  - L84: Assign get_date_formats
+  - L85: Assign 
+  - L86: Assign 
+  - L88: Assign get_oracle_properties
+  - L89: Assign read_oracle
+  - L90: Expr df.show
+  - L92: Assign df.filter, col().like, col
+  - L93: Assign invalid_txns.withColumn, substring, col
+  - L96: Assign df.filter, col().like, col
+  - L97: Expr outofbal_txns.show
+  - L99: Expr invalid_txns.printSchema
+  - L102: Try
+    - L103: Assign invalid_txns.select().select, invalid_txns.select, F.explode().alias, F.explode, F.array, F.struct, F.struct, F.struct, F.struct, F.col, F.col, concat().alias, F.lit().alias, F.col, F.col, F.col, F.greatest().alias, ?.alias, F.col, F.col, concat().alias, F.lit().alias, F.col, F.col, F.col, ?.alias, F.least().alias, F.col, F.col, concat().alias, F.lit().alias, F.col, F.col, F.col().alias, F.least().alias, F.greatest().alias, F.col, F.col, concat().alias, F.lit().alias, F.col, F.col, F.col().alias, F.least().alias, F.greatest().alias, concat, F.lit, F.greatest, concat, F.lit, F.least, concat, F.lit, F.col, F.least, F.greatest, concat, F.lit, F.col, F.least, F.greatest, F.lit, col, F.col, F.lit, F.least, F.lit, col, F.greatest, F.col, F.lit, F.lit, col, F.col, F.lit, F.col, F.lit, F.lit, col, F.col, F.lit, F.col, F.lit, F.col, F.lit, F.col, F.lit
+  - L170: Exception handler
+    - L171: Expr print
+  - L173: Try
+    - L174: Assign outofbal_txns.select().select, outofbal_txns.select, F.explode().alias, F.explode, F.array, F.struct, F.struct, F.col, F.col, F.lit().alias, F.lit().alias, F.col, F.col, F.col, F.greatest().alias, ?.alias, F.col, F.col, F.lit().alias, F.lit().alias, F.col, F.col, F.col, ?.alias, F.least().alias, F.lit, F.lit, F.greatest, F.lit, F.lit, F.least, F.col, F.lit, F.least, F.greatest, F.col, F.lit, F.col, F.lit, F.col, F.lit
+    - L212: Assign generated_outofbal_df.unionByName
+    - L214: Assign final_df.filter, col, col
+    - L216: Assign final_df.groupby().agg, F.sum().alias, F.sum().alias, F.sum().alias, final_df.groupby, F.sum, F.sum, F.sum
+    - L221: Expr final_df.show
+    - L223: Expr write_csv_with_filename
+  - L225: Exception handler
+    - L226: Expr print
+- L228: If condition (see source)
+  - L229: Assign get_hdfs_base
+  - L230: Assign create_spark_session
+  - L231: Assign get_etl_date
+  - L232: Expr cgl_suspense_report_fun
+
+## common/constants.py
+
+- L1: ImportFrom
+- L2: ClassDef Process
+  - L3: Expr 
+  - L4: AnnAssign 
+  - L5: AnnAssign 
+  - L6: AnnAssign 
+  - L7: AnnAssign 
+  - L8: AnnAssign 
+  - L9: AnnAssign 
+  - L10: AnnAssign 
+  - L11: AnnAssign 
+  - L12: AnnAssign 
+  - L13: AnnAssign 
+  - L14: AnnAssign 
+  - L15: AnnAssign 
+  - L16: AnnAssign 
+  - L17: AnnAssign 
+  - L18: AnnAssign 
+  - L19: AnnAssign 
+  - L20: AnnAssign 
+
+## common/createSpark.py
+
+- L1: ImportFrom
+- L3: FunctionDef create_spark_session
+  - L5: Assign 
+  - L7: Return SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config().config().getOrCreate, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config, SparkSession.builder.appName().config().config().config, SparkSession.builder.appName().config().config, SparkSession.builder.appName().config, SparkSession.builder.appName
+
+## common/date_converter.py
+
+- L1: ImportFrom
+- L2: ImportFrom
+- L5: FunctionDef get_date_formats
+  - L10: If condition (see source)
+    - L11: Raise
+  - L13: If condition (see source)
+    - L14: Assign 
+  - L13: orelse
+    - L15: If condition (see source)
+      - L16: Assign datetime.combine, datetime.min.time
+    - L15: orelse
+      - L17: If condition (see source)
+        - L18: Assign value.strip
+        - L19: Assign 
+        - L26: For
+          - L27: Try
+            - L28: Assign datetime.strptime
+            - L29: Break
+          - L30: Exception handler
+            - L31: Continue
+        - L26: orelse
+          - L33: Raise
+      - L17: orelse
+        - L35: Raise
+  - L38: Assign timedelta
+  - L40: Return dt.strftime, dt.strftime, dt.strftime().upper, dt.strftime, dt.strftime().upper, dt.strftime, dt.strftime, dt.strftime
+
+## common/dateUtil.py
+
+- L1: ImportFrom
+- L3: Assign get_oracle_properties
+- L5: Assign 
+- L6: Assign ?.split, oracle_url.split
+- L8: FunctionDef get_etl_date
+  - L9: Expr print
+  - L10: Assign get_fincore_date
+  - L11: Return 
+- L13: FunctionDef get_user_date
+  - L14: Assign get_fincore_date
+  - L15: Return 
+- L18: FunctionDef get_fincore_date
+  - L19: Assign 
+  - L20: Assign get_jdbc_url
+  - L21: Assign get_oracle_properties
+  - L22: Assign spark.read.jdbc
+  - L23: Assign df.select().first, df.select
+  - L24: Return 
+
+## common/fileUtil.py
+
+- L4: ImportFrom
+- L5: ImportFrom
+- L6: ImportFrom
+- L8: ImportFrom
+- L9: ImportFrom
+- L10: ImportFrom
+- L11: Assign get_hdfs_base
+- L14: FunctionDef files_to_read
+  - L15: Assign get_jdbc_url
+  - L16: Assign get_oracle_properties
+  - L17: Assign 
+  - L24: Assign spark.read.jdbc
+  - L25: If condition (see source)
+    - L26: Assign df.filter().select().rdd.flatMap().collect, df.filter().select().rdd.flatMap, df.filter().select, df.filter
+    - L27: Assign df.filter().select().rdd.flatMap().collect, df.filter().select().rdd.flatMap, df.filter().select, df.filter
+    - L28: Return 
+  - L25: orelse
+    - L29: If condition (see source)
+      - L30: Assign df.select().rdd.flatMap().collect, df.select().rdd.flatMap, df.select
+      - L31: Return 
+    - L29: orelse
+      - L33: Return 
+- L36: FunctionDef paths_for_read
+  - L37: Assign 
+  - L38: Assign get_hdfs_base
+  - L39: Assign 
+  - L41: If condition (see source)
+    - L42: Return 
+  - L52: If condition (see source)
+    - L53: Return 
+  - L60: If condition (see source)
+    - L61: Return 
+  - L69: If condition (see source)
+    - L70: Return 
+  - L79: If condition (see source)
+    - L80: Assign today_str.replace
+    - L81: Assign datetime.strptime().strftime, datetime.strptime
+    - L82: Return 
+  - L89: If condition (see source)
+    - L90: Assign today_str.replace
+    - L91: Assign datetime.strptime().strftime, datetime.strptime
+    - L92: Return 
+  - L99: If condition (see source)
+    - L100: Assign today_str.replace
+    - L101: Assign datetime.strptime().strftime, datetime.strptime
+    - L102: Return 
+  - L99: orelse
+    - L110: Return 
+- L112: FunctionDef tables_to_read
+  - L113: If condition (see source)
+    - L114: Return 
+  - L123: If condition (see source)
+    - L124: Return 
+  - L127: If condition (see source)
+    - L128: Return 
+  - L133: If condition (see source)
+    - L134: Return 
+- L138: FunctionDef get_delta_path_by_file_type
+  - L139: Expr 
+  - L143: Assign get_hdfs_base
+  - L144: Assign file_type.upper
+  - L146: If condition (see source)
+    - L147: Return 
+  - L146: orelse
+    - L149: If condition (see source)
+      - L150: Return 
+    - L149: orelse
+      - L152: If condition (see source)
+        - L153: Return 
+      - L152: orelse
+        - L155: If condition (see source)
+          - L156: Return 
+        - L155: orelse
+          - L158: If condition (see source)
+            - L159: Return 
+          - L158: orelse
+            - L161: If condition (see source)
+              - L162: Return 
+            - L161: orelse
+              - L164: If condition (see source)
+                - L165: Return 
+              - L164: orelse
+                - L167: Raise
+- L175: FunctionDef file_processing_paths
+  - L176: Assign get_hdfs_base
+  - L177: Assign get_etl_date
+  - L178: Assign today.strftime
+  - L179: Assign today.strftime
+  - L180: Assign datetime.strptime
+  - L181: Assign date_obj.strftime
+  - L182: Assign date_obj.strftime().upper, date_obj.strftime
+  - L183: Assign date_obj.strftime
+  - L185: If condition (see source)
+    - L187: Return 
+  - L193: If condition (see source)
+    - L195: Return 
+- L203: FunctionDef write_text_with_filename
+  - L205: Assign 
+  - L207: Expr df.coalesce().write.mode().text, df.coalesce().write.mode, df.coalesce
+  - L208: Assign 
+  - L209: Expr java_import
+  - L210: Assign sc._jvm.org.apache.hadoop.fs.FileSystem.get, sc._jsc.hadoopConfiguration
+  - L211: Assign sc._jvm.Path
+  - L212: Assign sc._jvm.Path
+  - L213: If condition (see source)
+    - L214: Expr fs.delete
+  - L215: For
+    - L216: Assign status.getPath().getName, status.getPath
+    - L217: If condition (see source)
+      - L218: Expr fs.rename, status.getPath
+      - L219: Break
+  - L221: Expr fs.delete
+- L223: FunctionDef write_csv_with_filename
+  - L224: Expr 
+  - L225: Assign 
+  - L226: Assign 
+  - L228: Expr df.coalesce().write.mode().option().option().options().csv, df.coalesce().write.mode().option().option().options, df.coalesce().write.mode().option().option, df.coalesce().write.mode().option, str().lower, df.coalesce().write.mode, str, df.coalesce
+  - L236: Assign 
+  - L237: Assign 
+  - L238: Assign 
+  - L240: Assign FileSystem.get, sc._jsc.hadoopConfiguration
+  - L241: Assign Path
+  - L242: Assign Path
+  - L244: If condition (see source)
+    - L245: Expr fs.delete
+  - L247: For
+    - L248: Assign status.getPath().getName, status.getPath
+    - L249: If condition (see source)
+      - L250: Expr fs.rename, status.getPath
+      - L251: Break
+  - L253: Expr fs.delete
+- L255: FunctionDef write_multiple_csv_with_filename
+  - L257: Assign 
+  - L261: Expr df.coalesce().write.mode().option().option().csv, df.coalesce().write.mode().option().option, df.coalesce().write.mode().option, str().lower, df.coalesce().write.mode, str, df.coalesce
+  - L273: Assign 
+  - L275: Assign sc._jvm.org.apache.hadoop.fs.FileSystem.get, sc._jsc.hadoopConfiguration
+  - L277: Assign sc._jvm.Path
+  - L281: If condition (see source)
+    - L283: Assign filename.rsplit
+    - L285: Assign 
+  - L281: orelse
+    - L289: Assign 
+  - L293: Assign status.getPath, fs.listStatus, status.getPath().getName().startswith, status.getPath().getName, status.getPath
+  - L303: Expr part_files.sort, p.getName
+  - L307: If condition (see source)
+    - L311: Assign sc._jvm.Path
+    - L313: If condition (see source)
+      - L315: Expr fs.delete
+    - L317: Expr fs.rename
+  - L307: orelse
+    - L323: For
+      - L325: Assign 
+      - L327: Assign sc._jvm.Path
+      - L329: If condition (see source)
+        - L331: Expr fs.delete
+      - L333: Expr fs.rename
+  - L337: Expr fs.delete
+
+## common/log_etl_modified.py
+
+- L1: ImportFrom
+- L2: ImportFrom
+- L3: ImportFrom
+- L4: ImportFrom
+- L5: ImportFrom
+- L6: ImportFrom
+- L8: Assign 
+- L10: Assign 
+- L11: Assign 
+- L12: Assign 
+- L15: FunctionDef log_etl
+  - L16: Expr 
+  - L30: Assign get_kafka_ip
+  - L32: Assign 
+  - L33: Assign datetime.now
+  - L34: Assign timedelta
+  - L37: If condition (see source)
+    - L39: Assign int, str
+    - L49: Assign 
+    - L59: Assign spark.createDataFrame
+    - L60: Expr insert_df.show
+    - L61: Try
+      - L62: Expr write_oracle
+      - L63: Expr print
+    - L64: Exception handler
+      - L65: Expr print
+      - L66: Raise
+    - L69: Try
+      - L70: Assign int, str
+      - L81: Assign 
+      - L92: Assign spark.createDataFrame
+      - L93: Assign kafka_insert_df.select, F.lit().alias, to_json().alias, F.lit, to_json, struct
+      - L98: Expr kafka_df.write.format().option().option().save, kafka_df.write.format().option().option, kafka_df.write.format().option, kafka_df.write.format
+      - L104: Expr print
+    - L105: Exception handler
+      - L106: Expr print
+  - L37: orelse
+    - L111: Assign int, str, int
+    - L119: Assign 
+    - L127: Assign spark.createDataFrame
+    - L128: Try
+      - L129: Assign update_df.select, F.lit().alias, to_json().alias, F.lit, to_json, struct
+      - L134: Expr kafka_update_df.write.format().option().option().save, kafka_update_df.write.format().option().option, kafka_update_df.write.format().option, kafka_update_df.write.format
+      - L140: Expr print
+    - L141: Exception handler
+      - L142: Expr print
+
+## common/logger.py
+
+- L1: Import
+- L2: Import
+- L3: ImportFrom
+- L5: FunctionDef setup_logger
+  - L6: Assign 
+  - L7: Expr os.makedirs
+  - L8: Assign os.getenv
+  - L9: Assign 
+  - L10: Expr logging.basicConfig, logging.FileHandler, logging.StreamHandler
+  - L19: Return logging.getLogger
+
+## common/processRun.py
+
+- L1: Import
+- L2: Import
+- L3: ImportFrom
+- L4: ImportFrom
+- L6: FunctionDef normalize_date
+  - L7: Expr 
+  - L11: For
+    - L12: Try
+      - L13: Return datetime.strptime().strftime, datetime.strptime
+    - L14: Exception handler
+      - L15: Pass
+  - L16: Raise
+- L21: FunctionDef get_run_id
+  - L22: Assign normalize_date
+  - L23: Assign 
+  - L30: Assign get_jdbc_url
+  - L31: Assign get_oracle_properties
+  - L32: Assign spark.read.jdbc
+  - L34: Assign int, df.first
+  - L35: Return 
+- L37: FunctionDef get_process_run_id
+  - L39: Assign normalize_date
+  - L40: Assign 
+  - L45: Assign get_jdbc_url
+  - L46: Assign get_oracle_properties
+  - L47: Assign spark.read.jdbc
+  - L48: Expr df.show
+  - L49: Assign df.head
+  - L51: If condition (see source)
+    - L53: Assign 
+    - L54: Return int
+  - L56: Return 
+
+## common/properties.py
+
+- L131: Import
+- L139: Assign 
+- L140: Assign 
+- L141: Assign 
+- L142: Assign 
+- L144: If condition (see source)
+  - L145: Assign 
+  - L146: Assign 
+  - L147: Assign 
+- L148: If condition (see source)
+  - L149: Assign 
+  - L150: Assign 
+  - L151: Assign 
+- L152: If condition (see source)
+  - L153: Assign 
+  - L154: Assign 
+  - L155: Assign 
+- L156: If condition (see source)
+  - L157: Assign 
+  - L158: Assign 
+  - L159: Assign 
+- L160: If condition (see source)
+  - L161: Assign 
+  - L162: Assign 
+  - L163: Assign 
+- L164: If condition (see source)
+  - L165: Assign 
+  - L166: Assign 
+  - L167: Assign 
+- L172: FunctionDef get_oracle_properties
+  - L173: Assign 
+  - L179: Return 
+- L181: FunctionDef get_jdbc_url
+  - L182: Return 
+- L184: FunctionDef get_hdfs_base
+  - L185: Return 
+- L187: FunctionDef get_kafka_ip
+  - L188: If condition (see source)
+    - L189: Return 
+- L191: Assign get_kafka_ip
+
+## common/read_write_oracle.py
+
+- L2: ImportFrom
+- L4: Assign get_oracle_properties
+- L7: Assign 
+- L8: Assign 
+- L9: Assign 
+- L10: Assign 
+- L13: FunctionDef read_oracle
+  - L14: Try
+    - L15: Assign spark.read.format().option().option().option().option().option().load, spark.read.format().option().option().option().option().option, spark.read.format().option().option().option().option, spark.read.format().option().option().option, spark.read.format().option().option, spark.read.format().option, spark.read.format
+    - L22: Return 
+  - L23: Exception handler
+    - L24: Expr print, str
+    - L25: Raise
+- L28: FunctionDef write_oracle
+  - L29: Try
+    - L30: Expr dataframe.write.format().option().option().option().option().option().mode().save, dataframe.write.format().option().option().option().option().option().mode, dataframe.write.format().option().option().option().option().option, dataframe.write.format().option().option().option().option, dataframe.write.format().option().option().option, dataframe.write.format().option().option, dataframe.write.format().option, dataframe.write.format
+    - L39: Return 
+  - L40: Exception handler
+    - L41: Return 
+- L43: FunctionDef overwrite_oracle
+  - L44: Try
+    - L45: Expr dataframe.write.format().option().option().option().option().option().option().mode().save, dataframe.write.format().option().option().option().option().option().option().mode, dataframe.write.format().option().option().option().option().option().option, dataframe.write.format().option().option().option().option().option, dataframe.write.format().option().option().option().option, dataframe.write.format().option().option().option, dataframe.write.format().option().option, dataframe.write.format().option, dataframe.write.format
+    - L55: Return 
+  - L56: Exception handler
+    - L57: Return 
+- L62: FunctionDef update_oracle
+  - L63: Try
+    - L64: Assign 
+    - L66: Assign jvm.java.sql.DriverManager.getConnection
+    - L72: Assign connection.createStatement
+    - L73: Assign statement.executeUpdate
+    - L75: Expr print
+    - L79: Expr statement.close
+    - L80: Expr connection.close
+    - L82: Expr print
+  - L84: Exception handler
+    - L85: Expr print, str
+    - L86: Raise
+- L90: FunctionDef delete_table_data_by_query
+  - L91: Assign 
+  - L92: Assign 
+  - L93: Try
+    - L94: Assign get_oracle_properties
+    - L95: Assign 
+    - L96: Assign 
+    - L97: Assign 
+    - L98: Assign spark._sc._gateway.jvm.java.sql.DriverManager.getConnection
+    - L100: Expr conn.setAutoCommit
+    - L101: Assign conn.createStatement
+    - L102: Expr print
+    - L103: Assign statement.executeUpdate
+    - L104: Expr conn.commit
+    - L105: Expr print
+  - L93: finalbody
+    - L113: If condition (see source)
+      - L114: Expr stmt.close
+    - L115: If condition (see source)
+      - L116: Expr conn.close
+  - L106: Exception handler
+    - L107: Expr print
+    - L108: If condition (see source)
+      - L109: Expr conn.rollback
+    - L110: Expr spark.stop
+    - L111: Raise
+- L118: FunctionDef execute_oracle_procedures
+  - L119: Try
+    - L120: Assign 
+    - L121: Assign 
+    - L131: Assign spark.read.jdbc
+    - L137: Return 
+  - L138: Exception handler
+    - L139: Expr print

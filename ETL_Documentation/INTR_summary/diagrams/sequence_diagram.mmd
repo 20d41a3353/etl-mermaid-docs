@@ -1,0 +1,40 @@
+sequenceDiagram
+    participant P as Pipeline source
+    participant U as Call sites
+    Note over P,U: Lexical order only - not runtime sequence
+    P->>U: L27 SparkSession.builder.appName
+    P->>U: L27 SparkSession.builder.appName().getOrCreate
+    P->>U: L29 get_oracle_properties
+    P->>U: L32 get_etl_date
+    P->>U: L33 today.strftime
+    P->>U: L34 getattr
+    P->>U: L35 get_process_run_id
+    P->>U: L35 len
+    P->>U: L36 tables_to_read
+    P->>U: L42 log_etl
+    P->>U: L78 get_jdbc_url
+    P->>U: L79 get_oracle_properties
+    P->>U: L80 spark.read.jdbc
+    P->>U: L83 result_df.select
+    P->>U: L84 collect_list
+    P->>U: L84 collect_list().alias
+    P->>U: L85 struct
+    P->>U: L88 summary_df.select
+    P->>U: L89 lit
+    P->>U: L89 lit().alias
+    P->>U: L90 lit
+    P->>U: L90 lit().alias
+    P->>U: L93 final_df.selectExpr
+    P->>U: L93 final_df.selectExpr().first
+    P->>U: L96 log_etl
+    P->>U: L97 log_etl
+    P->>U: L98 print
+    P->>U: L99 spark.stop
+    P->>U: L100 sys.exit
+    P->>U: L103 print
+    P->>U: L104 log_etl
+    P->>U: L105 log_etl
+    P->>U: L106 traceback.print_exc
+    P->>U: L108 spark.stop
+    P->>U: L111 sys.exit
+    P->>U: L115 main

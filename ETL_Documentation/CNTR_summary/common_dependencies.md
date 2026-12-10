@@ -1,0 +1,26 @@
+# Resolved dependencies
+
+- `src/Scripts/CNTR_summary.py` imports `common/cgl_suspense_tracker.py`
+- `src/Scripts/CNTR_summary.py` imports `common/constants.py`
+- `src/Scripts/CNTR_summary.py` imports `common/dateUtil.py`
+- `src/Scripts/CNTR_summary.py` imports `common/fileUtil.py`
+- `src/Scripts/CNTR_summary.py` imports `common/log_etl_modified.py`
+- `src/Scripts/CNTR_summary.py` imports `common/processRun.py`
+- `src/Scripts/CNTR_summary.py` imports `common/properties.py`
+- `src/Scripts/CNTR_summary.py` imports `common/read_write_oracle.py`
+- `common/cgl_suspense_tracker.py` imports `common/constants.py`
+- `common/cgl_suspense_tracker.py` imports `common/createSpark.py`
+- `common/cgl_suspense_tracker.py` imports `common/date_converter.py`
+- `common/cgl_suspense_tracker.py` imports `common/dateUtil.py`
+- `common/cgl_suspense_tracker.py` imports `common/fileUtil.py`
+- `common/cgl_suspense_tracker.py` imports `common/processRun.py`
+- `common/cgl_suspense_tracker.py` imports `common/read_write_oracle.py`
+- `common/cgl_suspense_tracker.py` imports `common/sql_deletion.py`
+- `common/dateUtil.py` imports `common/properties.py`
+- `common/fileUtil.py` imports `common/dateUtil.py`
+- `common/fileUtil.py` imports `common/properties.py`
+- `common/log_etl_modified.py` imports `common/properties.py`
+- `common/log_etl_modified.py` imports `common/read_write_oracle.py`
+- `common/processRun.py` imports `common/properties.py`
+- `common/read_write_oracle.py` imports `common/properties.py`
+- `common/sql_deletion.py` imports `common/properties.py`

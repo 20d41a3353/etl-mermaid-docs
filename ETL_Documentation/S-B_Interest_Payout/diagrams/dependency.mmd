@@ -1,0 +1,17 @@
+flowchart LR
+    N0["src/Scripts/S-B_Interest_Payout.py"]
+    N1["common/create_path_if_not_exists.py"]
+    N2["common/createSpark.py"]
+    N3["common/dateUtil.py"]
+    N4["common/fileUtil.py"]
+    N5["common/properties.py"]
+    N6["common/read_write_oracle.py"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N6
+    N3 --> N5
+    N4 --> N3
+    N4 --> N5
+    N6 --> N5

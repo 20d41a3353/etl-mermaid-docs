@@ -1,0 +1,37 @@
+flowchart LR
+    N0["src/Scripts/GLIF_BULK.py"]
+    N1["common/check_monthend.py"]
+    N2["common/constants.py"]
+    N3["common/create_path_if_not_exists.py"]
+    N4["common/createSpark.py"]
+    N5["common/dateUtil.py"]
+    N6["common/fileUtil.py"]
+    N7["common/log_etl_modified.py"]
+    N8["common/logger.py"]
+    N9["common/pattern.py"]
+    N10["common/processRun.py"]
+    N11["common/properties.py"]
+    N12["common/read_write_oracle.py"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N0 --> N11
+    N0 --> N12
+    N1 --> N4
+    N1 --> N5
+    N1 --> N6
+    N1 --> N10
+    N5 --> N11
+    N6 --> N5
+    N6 --> N11
+    N7 --> N11
+    N7 --> N12
+    N10 --> N11
+    N12 --> N11

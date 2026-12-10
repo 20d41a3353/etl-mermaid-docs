@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant P as Pipeline source
+    participant U as Call sites
+    Note over P,U: Lexical order only - not runtime sequence
+    P->>U: L18 etl_date.strftime
+    P->>U: L19 etl_date.strftime
+    P->>U: L20 print
+    P->>U: L21 datetime.strptime
+    P->>U: L22 print
+    P->>U: L23 date_obj.strftime
+    P->>U: L23 date_obj.strftime().upper
+    P->>U: L24 print
+    P->>U: L28 print
+    P->>U: L88 read_oracle
+    P->>U: L89 print
+    P->>U: L90 print
+    P->>U: L90 records.count
+    P->>U: L93 etl_date.strftime
+    P->>U: L94 logging.info
+    P->>U: L95 create_path_if_not_exists
+    P->>U: L96 write_csv_with_filename
+    P->>U: L102 get_hdfs_base
+    P->>U: L104 create_spark_session
+    P->>U: L105 get_etl_date
+    P->>U: L107 main

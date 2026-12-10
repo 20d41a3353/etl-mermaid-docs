@@ -1,0 +1,27 @@
+# Resolved dependencies
+
+- `src/Scripts/Difference.py` imports `common/cgl_suspense_report.py`
+- `src/Scripts/Difference.py` imports `common/constants.py`
+- `src/Scripts/Difference.py` imports `common/createSpark.py`
+- `src/Scripts/Difference.py` imports `common/dateUtil.py`
+- `src/Scripts/Difference.py` imports `common/fileUtil.py`
+- `src/Scripts/Difference.py` imports `common/log_etl_modified.py`
+- `src/Scripts/Difference.py` imports `common/logger.py`
+- `src/Scripts/Difference.py` imports `common/processRun.py`
+- `src/Scripts/Difference.py` imports `common/properties.py`
+- `src/Scripts/Difference.py` imports `common/read_write_oracle.py`
+- `common/cgl_suspense_report.py` imports `common/constants.py`
+- `common/cgl_suspense_report.py` imports `common/createSpark.py`
+- `common/cgl_suspense_report.py` imports `common/date_converter.py`
+- `common/cgl_suspense_report.py` imports `common/dateUtil.py`
+- `common/cgl_suspense_report.py` imports `common/fileUtil.py`
+- `common/cgl_suspense_report.py` imports `common/processRun.py`
+- `common/cgl_suspense_report.py` imports `common/properties.py`
+- `common/cgl_suspense_report.py` imports `common/read_write_oracle.py`
+- `common/dateUtil.py` imports `common/properties.py`
+- `common/fileUtil.py` imports `common/dateUtil.py`
+- `common/fileUtil.py` imports `common/properties.py`
+- `common/log_etl_modified.py` imports `common/properties.py`
+- `common/log_etl_modified.py` imports `common/read_write_oracle.py`
+- `common/processRun.py` imports `common/properties.py`
+- `common/read_write_oracle.py` imports `common/properties.py`

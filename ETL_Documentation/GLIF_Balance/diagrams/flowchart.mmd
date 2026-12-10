@@ -1,0 +1,908 @@
+flowchart TD
+    N0["Source outline"]
+    N1["L1 Import"]
+    N2["L2 ImportFrom"]
+    N3["L3 Import"]
+    N4["L4 ImportFrom"]
+    N5["L5 ImportFrom"]
+    N6["L6 ImportFrom"]
+    N7["L7 ImportFrom"]
+    N8["L8 ImportFrom"]
+    N9["L9 Import"]
+    N10["L10 ImportFrom"]
+    N11["L11 ImportFrom"]
+    N12["L12 Import"]
+    N13["L13 Import"]
+    N14["L14 ImportFrom"]
+    N15["L16 Import"]
+    N16["L17 ImportFrom"]
+    N17["L19 ImportFrom"]
+    N18["L20 ImportFrom"]
+    N19["L21 ImportFrom"]
+    N20["L22 ImportFrom"]
+    N21["L23 ImportFrom"]
+    N22["L24 ImportFrom"]
+    N23["L25 ImportFrom"]
+    N24["L26 ImportFrom"]
+    N25["L27 ImportFrom"]
+    N26["L28 ImportFrom"]
+    N27["L29 ImportFrom"]
+    N28["L30 ImportFrom"]
+    N29["L31 ImportFrom"]
+    N30["L32 ImportFrom"]
+    N31["L33 ImportFrom"]
+    N32["L34 ImportFrom"]
+    N33["L35 ImportFrom"]
+    N34["L36 ImportFrom"]
+    N35["L37 ImportFrom"]
+    N36["L38 ImportFrom"]
+    N37["L39 ImportFrom"]
+    N38["L40 ImportFrom"]
+    N39["L41 ImportFrom"]
+    N40["L42 ImportFrom"]
+    N41["L43 ImportFrom"]
+    N42["L44 ImportFrom"]
+    N43["L45 ImportFrom"]
+    N44["L47 FunctionDef main"]
+    N45["L48 Assign get_hdfs_base"]
+    N46["L49 Assign create_spark_session"]
+    N47["L51 Assign get_etl_date"]
+    N48["L52 Assign "]
+    N49["L53 Assign "]
+    N50["L54 Assign timedelta"]
+    N51["L55 Assign today.strftime"]
+    N52["L56 Assign "]
+    N53["L57 Assign yesterday.strftime"]
+    N54["L58 Assign today.strftime"]
+    N55["L59 Assign "]
+    N56["L60 Assign get_run_id"]
+    N57["L61 Assign setup_logger"]
+    N58["L62 Assign date.today"]
+    N59["L63 Expr logger.info"]
+    N60["L64 Expr logger.info"]
+    N61["L66 Assign get_process_run_id_ len"]
+    N62["L69 Expr log_etl"]
+    N63["L71 Assign "]
+    N64["L73 Assign read_oracle"]
+    N65["L75 Assign "]
+    N66["L77 Assign read_oracle"]
+    N67["L81 Assign "]
+    N68["L82 Try"]
+    N69["L83 Assign get_batch_id"]
+    N70["L84 Exception handler"]
+    N71["L85 Expr print"]
+    N72["L86 Expr spark.stop"]
+    N73["L87 Expr sys.exit"]
+    N74["L90 Assign "]
+    N75["L92 Assign "]
+    N76["L93 Assign "]
+    N77["L94 Assign jvm.org.apache.hadoop.fs.FileSystem.get_ jsc.hadoopConfiguration"]
+    N78["L95 Assign "]
+    N79["L98 Assign paths_for_read"]
+    N80["L100 Assign "]
+    N81["L101 Assign "]
+    N82["L102 Assign "]
+    N83["L103 Assign "]
+    N84["L106 Assign file_processing_paths"]
+    N85["L107 Assign "]
+    N86["L108 Assign "]
+    N87["L112 Assign tables_to_read"]
+    N88["L114 Assign "]
+    N89["L115 Assign "]
+    N90["L116 Assign "]
+    N91["L117 Assign "]
+    N92["L118 Assign "]
+    N93["L119 Assign "]
+    N94["L121 Expr logger.info"]
+    N95["L122 Expr logger.info"]
+    N96["L129 If condition (see source)"]
+    N97["L130 Expr log_etl"]
+    N98["L131 Try"]
+    N99["L132 Assign "]
+    N100["L135 Expr delete_table_data_by_query"]
+    N101["L136 Expr log_etl"]
+    N102["L137 Exception handler"]
+    N103["L138 Expr logger.error"]
+    N104["L139 Expr log_etl"]
+    N105["L140 Expr spark.stop"]
+    N106["L141 Expr sys.exit"]
+    N107["L142 Try"]
+    N108["L143 Assign "]
+    N109["L148 Expr delete_table_data_by_query"]
+    N110["L149 Expr log_etl"]
+    N111["L150 Exception handler"]
+    N112["L151 Expr logger.error"]
+    N113["L152 Expr log_etl"]
+    N114["L153 Expr spark.stop"]
+    N115["L154 Expr sys.exit"]
+    N116["L155 Try"]
+    N117["L156 Assign "]
+    N118["L160 Expr delete_table_data_by_query"]
+    N119["L162 Expr logger.info"]
+    N120["L163 Expr log_etl"]
+    N121["L164 Exception handler"]
+    N122["L165 Expr logger.error"]
+    N123["L166 Expr log_etl"]
+    N124["L167 Expr spark.stop"]
+    N125["L168 Expr sys.exit"]
+    N126["L169 Try"]
+    N127["L170 Expr log_etl"]
+    N128["L171 Assign DeltaTable.forPath"]
+    N129["L172 Expr delta_table.delete"]
+    N130["L173 Expr print"]
+    N131["L174 Expr log_etl"]
+    N132["L175 Exception handler"]
+    N133["L176 Expr logger.info"]
+    N134["L177 Expr log_etl"]
+    N135["L178 Expr log_etl"]
+    N136["L179 Expr log_etl"]
+    N137["L180 Expr spark.stop"]
+    N138["L181 Expr sys.exit"]
+    N139["L182 Try"]
+    N140["L183 Expr log_etl"]
+    N141["L184 Assign spark.read.format().load_ spark.read.format"]
+    N142["L185 Expr print"]
+    N143["L188 Assign "]
+    N144["L189 Assign read_oracle"]
+    N145["L190 Expr provision_file_type.show"]
+    N146["L191 Assign provision_file_type.select().rdd.flatMap().collect_ provision_file_type.select().rdd.flatMap_ provision_file_type.select"]
+    N147["L193 Assign _.join_ re.escape().replace_ re.escape"]
+    N148["L197 Assign df_raw.filter_ F.col().rlike_ F.col"]
+    N149["L206 Exception handler"]
+    N150["L207 Expr logger.info"]
+    N151["L208 Expr log_etl"]
+    N152["L209 Expr log_etl"]
+    N153["L210 Expr spark.stop"]
+    N154["L211 Expr sys.exit"]
+    N155["L214 Expr logger.info"]
+    N156["L215 Assign df_raw.withColumn().select_ df_raw.withColumn_ concat_ col_ col_ col"]
+    N157["L217 Assign df_final.withColumns_ when().otherwise_ when().otherwise_ when_ when"]
+    N158["L222 Try"]
+    N159["L224 Assign df_with_signed_amount.groupBy().agg_ sum().alias_ sum().alias_ count().alias_ df_with_signed_amount.groupBy_ sum_ sum_ count_ col_ col_ co"]
+    N160["L230 Exception handler"]
+    N161["L231 Expr logger.info"]
+    N162["L232 Expr log_etl"]
+    N163["L233 Expr log_etl"]
+    N164["L234 Expr spark.stop"]
+    N165["L235 Expr sys.exit"]
+    N166["L237 Assign df_agg.withColumns_ lit().cast_ lit().cast_ substring_ substring_ substring_ lit().cast_ lit().cast_ StringType_ StringType_ col_ col_ col"]
+    N167["L247 Assign df_mapped.select"]
+    N168["L259 Expr logger.info"]
+    N169["L262 If condition (see source)"]
+    N170["L263 Assign process_provision_data"]
+    N171["L264 Assign df_final_schema.unionByName"]
+    N172["L266 Expr df_final_schema.cache"]
+    N173["L273 Try"]
+    N174["L274 Assign "]
+    N175["L279 Assign read_oracle"]
+    N176["L280 Expr logger.info"]
+    N177["L281 Exception handler"]
+    N178["L282 Expr logger.error"]
+    N179["L283 Expr log_etl"]
+    N180["L284 Expr log_etl"]
+    N181["L285 Expr spark.stop"]
+    N182["L286 Expr sys.exit"]
+    N183["L287 Try"]
+    N184["L288 Assign df_final_schema.join_ broadcast_ branch_list.select().withColumn_ lit_ branch_list.select_ col().alias_ col"]
+    N185["L293 Exception handler"]
+    N186["L294 Expr logger.error"]
+    N187["L295 Expr log_etl"]
+    N188["L296 Expr log_etl"]
+    N189["L297 Expr spark.stop"]
+    N190["L298 Expr sys.exit"]
+    N191["L300 Assign df_validated_branch.filter().withColumn().select_ df_validated_branch.filter().withColumn_ lit_ df_validated_branch.filter_ col().isNull_ "]
+    N192["L313 Assign df_validated_branch.filter_ col().isNotNull_ col"]
+    N193["L318 Try"]
+    N194["L319 Assign "]
+    N195["L324 Assign read_oracle"]
+    N196["L325 Expr logger.info"]
+    N197["L326 Exception handler"]
+    N198["L327 Expr logger.error"]
+    N199["L328 Expr log_etl"]
+    N200["L329 Expr log_etl"]
+    N201["L330 Expr spark.stop"]
+    N202["L331 Expr sys.exit"]
+    N203["L334 Assign df_valid_branches.join().withColumn_ when().otherwise_ df_valid_branches.join_ lit_ broadcast_ when_ currency_list.select().withColumn_ co"]
+    N204["L345 Assign df_validated_currency.where().withColumn().select_ df_validated_currency.where().withColumn_ lit_ df_validated_currency.where_ col"]
+    N205["L358 Assign df_validated_currency.where_ col"]
+    N206["L360 Assign df_valid_currency.drop_ col_ col"]
+    N207["L363 Assign df_invalid_branches.unionByName().withColumn_ F.to_date_ df_invalid_branches.unionByName_ F.lit"]
+    N208["L368 Try"]
+    N209["L369 Assign "]
+    N210["L375 Assign read_oracle"]
+    N211["L376 Expr logger.info"]
+    N212["L377 Exception handler"]
+    N213["L378 Expr logger.error"]
+    N214["L379 Expr log_etl"]
+    N215["L380 Expr log_etl"]
+    N216["L381 Expr spark.stop"]
+    N217["L382 Expr sys.exit"]
+    N218["L384 Try"]
+    N219["L385 Assign df_valid_currency.join().withColumn().withColumn_ when().otherwise_ df_valid_currency.join().withColumn_ col_ when().when().otherwise_ whe"]
+    N220["L401 Exception handler"]
+    N221["L402 Expr logger.error"]
+    N222["L403 Expr log_etl"]
+    N223["L404 Expr log_etl"]
+    N224["L405 Expr spark.stop"]
+    N225["L406 Expr sys.exit"]
+    N226["L408 Try"]
+    N227["L409 Assign df_validated.groupBy().agg().select_ col().alias_ df_validated.groupBy().agg_ sum().alias_ sum().alias_ sum().alias_ first().alias_ first("]
+    N228["L418 Exception handler"]
+    N229["L419 Expr logger.error"]
+    N230["L420 Expr log_etl"]
+    N231["L422 Expr log_etl"]
+    N232["L423 Expr spark.stop"]
+    N233["L424 Expr sys.exit"]
+    N234["L431 Assign result.withColumn_ when().otherwise_ lit_ when_ lit_ substring_ col"]
+    N235["L437 Try"]
+    N236["L439 Assign result_net1.groupBy().agg().withColumn_ result_net1.groupBy().agg_ col_ col_ sum().alias_ sum().alias_ first().alias_ first().alias_ first"]
+    N237["L451 Exception handler"]
+    N238["L452 Expr logger.error"]
+    N239["L453 Expr log_etl"]
+    N240["L455 Expr log_etl"]
+    N241["L456 Expr spark.stop"]
+    N242["L457 Expr sys.exit"]
+    N243["L460 Assign new_result.filter().select_ col_ col_ col_ when().otherwise().alias_ when().otherwise().alias_ col_ lit().alias_ col_ col_ col_ new_result"]
+    N244["L470 Try"]
+    N245["L471 Assign result.unionByName"]
+    N246["L472 Exception handler"]
+    N247["L473 Expr logger.error"]
+    N248["L474 Expr log_etl"]
+    N249["L476 Expr log_etl"]
+    N250["L477 Expr spark.stop"]
+    N251["L478 Expr sys.exit"]
+    N252["L480 Try"]
+    N253["L481 Assign get_journal_id"]
+    N254["L482 Exception handler"]
+    N255["L483 Expr print"]
+    N256["L484 Expr spark.stop"]
+    N257["L485 Expr sys.exit"]
+    N258["L487 Assign ppf_postings().withColumn_ lit_ ppf_postings"]
+    N259["L489 Assign final_balanced.unionByName"]
+    N260["L491 Assign PPF_Posting_df.withColumn_ F.to_date_ F.lit"]
+    N261["L498 Assign "]
+    N262["L501 If condition (see source)"]
+    N263["L502 Assign "]
+    N264["L507 Assign "]
+    N265["L512 Try"]
+    N266["L513 If condition (see source)"]
+    N267["L514 Expr print"]
+    N268["L515 Assign read_oracle"]
+    N269["L516 If condition (see source)"]
+    N270["L517 Expr print"]
+    N271["L518 Assign read_oracle"]
+    N272["L520 Expr logger.info"]
+    N273["L521 Exception handler"]
+    N274["L522 Expr logger.error"]
+    N275["L523 Expr log_etl"]
+    N276["L524 Expr log_etl"]
+    N277["L525 Expr spark.stop"]
+    N278["L526 Expr sys.exit"]
+    N279["L528 Assign PPF_Posting_df.unionByName().groupBy().agg().select_ PPF_Posting_df.unionByName().groupBy().agg_ sum().alias_ sum().alias_ sum().alias_ fi"]
+    N280["L537 Assign PPF_Posting_df.withColumn().select_ PPF_Posting_df.withColumn_ col_ col"]
+    N281["L547 Assign processed_df.select_ concat().alias_ col_ concat_ col_ col_ col"]
+    N282["L553 Assign "]
+    N283["L554 If condition (see source)"]
+    N284["L555 If condition (see source)"]
+    N285["L556 Try"]
+    N286["L557 Expr print"]
+    N287["L558 Assign spark.read.format().load().filter_ spark.read.format().load_ col_ spark.read.format"]
+    N288["L559 Assign df_gl.select_ col_ col().cast().alias_ col().cast_ DecimalType_ col"]
+    N289["L560 Expr logger.info"]
+    N290["L562 Exception handler"]
+    N291["L563 Expr logger.error"]
+    N292["L564 Expr log_etl"]
+    N293["L565 Try"]
+    N294["L566 Assign "]
+    N295["L567 Assign read_oracle"]
+    N296["L569 Expr print"]
+    N297["L570 Expr print"]
+    N298["L571 Assign gl_yesterday.select_ concat().alias_ col_ concat_ col_ col_ col"]
+    N299["L573 Exception handler"]
+    N300["L575 Assign spark.createDataFrame"]
+    N301["L576 Expr logger.error"]
+    N302["L577 Expr log_etl"]
+    N303["L579 Expr log_etl"]
+    N304["L580 Expr spark.stop"]
+    N305["L555 orelse"]
+    N306["L584 Try"]
+    N307["L585 Assign spark.read.format().load().filter_ spark.read.format().load_ col_ spark.read.format"]
+    N308["L586 Assign df_gl.select_ col_ col().cast().alias_ col().cast_ DecimalType_ col"]
+    N309["L588 Expr logger.info"]
+    N310["L589 Exception handler"]
+    N311["L590 Expr logger.error"]
+    N312["L591 Expr log_etl"]
+    N313["L592 Try"]
+    N314["L593 Assign "]
+    N315["L594 Assign read_oracle"]
+    N316["L596 Expr print"]
+    N317["L597 Assign gl_yesterday.select_ concat().alias_ col_ concat_ col_ col_ col"]
+    N318["L599 Exception handler"]
+    N319["L601 Assign spark.createDataFrame"]
+    N320["L602 Expr logger.error"]
+    N321["L603 Expr log_etl"]
+    N322["L604 Expr log_etl"]
+    N323["L605 Expr spark.stop"]
+    N324["L554 orelse"]
+    N325["L607 Assign "]
+    N326["L608 Assign read_oracle"]
+    N327["L609 Expr print"]
+    N328["L610 Expr print"]
+    N329["L611 Assign gl_yesterday.select_ concat().alias_ col_ concat_ col_ col_ col"]
+    N330["L614 Try"]
+    N331["L616 Assign processed_df.unionByName"]
+    N332["L620 Exception handler"]
+    N333["L621 Expr logger.error"]
+    N334["L622 Expr log_etl"]
+    N335["L623 Expr log_etl"]
+    N336["L624 Expr spark.stop"]
+    N337["L625 Expr sys.exit"]
+    N338["L627 Assign combined_df.groupBy().agg_ sum().alias_ combined_df.groupBy_ sum"]
+    N339["L629 Assign final_aggregated_df.withColumn_ F.to_date_ F.lit"]
+    N340["L631 Assign final_aggregated_df.select_ col().alias().cast_ DecimalType_ col().alias_ col"]
+    N341["L639 Assign check_MonthEnd"]
+    N342["L642 Expr logger.info"]
+    N343["L643 Assign spark.createDataFrame_ StructType"]
+    N344["L644 If condition (see source)"]
+    N345["L645 Expr logger.info"]
+    N346["L646 Try"]
+    N347["L647 Assign get_journal_id"]
+    N348["L648 Exception handler"]
+    N349["L649 Expr print"]
+    N350["L650 Assign monthend_posting().withColumn().withColumn_ lit_ monthend_posting().withColumn_ lit_ monthend_posting"]
+    N351["L651 Assign FCNB_transactions.withColumn().select().withColumn_ F.to_date_ FCNB_transactions.withColumn().select_ F.lit_ concat().alias_ col().alias_ "]
+    N352["L655 Assign dl_df.unionAll"]
+    N353["L661 Assign dl_df.groupBy().agg().select_ dl_df.groupBy().agg_ sum().alias_ first().alias_ dl_df.groupBy_ sum_ first"]
+    N354["L667 Assign dl_df.withColumns().select_ dl_df.withColumns_ substring_ substring_ substring_ col_ col_ col"]
+    N355["L673 Expr df_gl_balance_final.cache"]
+    N356["L677 Assign df_gl_balance_final.join().select().withColumn().withColumn_ round().cast_ df_gl_balance_final.join().select().withColumn_ DecimalType_ wh"]
+    N357["L702 Assign df_converted.select"]
+    N358["L715 Assign balance_df.select().withColumn_ F.to_date_ balance_df.select_ F.lit_ concat().alias_ col().cast().alias_ col().cast_ DecimalType_ concat_ "]
+    N359["L723 Try"]
+    N360["L725 Assign date.today"]
+    N361["L726 Assign get_etl_date().strftime_ get_etl_date"]
+    N362["L727 Assign "]
+    N363["L730 Expr java_import"]
+    N364["L731 Expr java_import"]
+    N365["L732 Assign spark._jvm.FileSystem.get_ spark._jsc.hadoopConfiguration"]
+    N366["L735 Assign "]
+    N367["L736 Assign spark._jvm.Path"]
+    N368["L738 Expr log_etl"]
+    N369["L741 Assign spark._jvm.Path"]
+    N370["L742 If condition (see source)"]
+    N371["L743 Expr fs.mkdirs"]
+    N372["L747 Assign fs.create"]
+    N373["L748 Expr out_stream.write_ bytearray"]
+    N374["L749 Expr out_stream.close"]
+    N375["L751 Expr logger.info"]
+    N376["L752 Expr log_etl"]
+    N377["L754 Exception handler"]
+    N378["L755 Expr logger.error"]
+    N379["L756 Expr log_etl"]
+    N380["L760 Try"]
+    N381["L762 If condition (see source)"]
+    N382["L764 Try"]
+    N383["L765 Assign "]
+    N384["L769 Expr delete_table_data_by_query"]
+    N385["L771 Exception handler"]
+    N386["L772 Expr print"]
+    N387["L773 Expr spark.stop"]
+    N388["L774 Expr sys.exit"]
+    N389["L777 Expr write_oracle"]
+    N390["L779 Expr logger.info"]
+    N391["L780 Expr log_etl"]
+    N392["L781 Exception handler"]
+    N393["L782 Expr logger.info"]
+    N394["L783 Expr log_etl"]
+    N395["L784 Expr log_etl"]
+    N396["L785 Expr spark.stop"]
+    N397["L786 Expr sys.exit"]
+    N398["L788 Try"]
+    N399["L790 Expr write_oracle"]
+    N400["L792 Expr logger.info"]
+    N401["L793 Expr log_etl"]
+    N402["L794 Exception handler"]
+    N403["L795 Expr logger.info"]
+    N404["L796 Expr log_etl"]
+    N405["L797 Expr log_etl"]
+    N406["L799 Expr spark.stop"]
+    N407["L800 Expr sys.exit"]
+    N408["L801 Try"]
+    N409["L803 Expr write_oracle"]
+    N410["L805 Expr logger.info"]
+    N411["L806 Expr log_etl"]
+    N412["L807 Exception handler"]
+    N413["L808 Expr logger.error"]
+    N414["L809 Expr log_etl"]
+    N415["L810 Expr log_etl"]
+    N416["L811 Expr spark.stop"]
+    N417["L812 Expr sys.exit"]
+    N418["L814 Try"]
+    N419["L816 Expr write_oracle"]
+    N420["L817 Expr logger.info"]
+    N421["L818 Exception handler"]
+    N422["L819 Expr logger.info"]
+    N423["L820 Expr log_etl"]
+    N424["L821 Expr log_etl"]
+    N425["L822 Expr spark.stop"]
+    N426["L823 Expr sys.exit"]
+    N427["L826 Try"]
+    N428["L827 If condition (see source)"]
+    N429["L828 Expr deltalake_final.write.format().mode().option().save_ deltalake_final.write.format().mode().option_ deltalake_final.write.format().mode_ delt"]
+    N430["L829 Expr log_etl"]
+    N431["L827 orelse"]
+    N432["L832 Expr deltalake_final.write.format().mode().save_ deltalake_final.write.format().mode_ deltalake_final.write.format"]
+    N433["L833 Expr log_etl"]
+    N434["L834 Exception handler"]
+    N435["L835 Expr logger.info"]
+    N436["L836 Expr log_etl"]
+    N437["L837 Expr log_etl"]
+    N438["L838 Expr spark.stop"]
+    N439["L839 Expr sys.exit"]
+    N440["L842 Expr log_etl"]
+    N441["L843 Expr log_etl"]
+    N442["L845 Try"]
+    N443["L846 If condition (see source)"]
+    N444["L847 Try"]
+    N445["L848 Expr trickel_feed_func"]
+    N446["L849 Exception handler"]
+    N447["L850 Expr print"]
+    N448["L853 Exception handler"]
+    N449["L854 Expr print"]
+    N450["L857 Expr spark.stop"]
+    N451["L858 Expr exit"]
+    N452["L860 If condition (see source)"]
+    N453["L861 Expr main"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N0 --> N11
+    N0 --> N12
+    N0 --> N13
+    N0 --> N14
+    N0 --> N15
+    N0 --> N16
+    N0 --> N17
+    N0 --> N18
+    N0 --> N19
+    N0 --> N20
+    N0 --> N21
+    N0 --> N22
+    N0 --> N23
+    N0 --> N24
+    N0 --> N25
+    N0 --> N26
+    N0 --> N27
+    N0 --> N28
+    N0 --> N29
+    N0 --> N30
+    N0 --> N31
+    N0 --> N32
+    N0 --> N33
+    N0 --> N34
+    N0 --> N35
+    N0 --> N36
+    N0 --> N37
+    N0 --> N38
+    N0 --> N39
+    N0 --> N40
+    N0 --> N41
+    N0 --> N42
+    N0 --> N43
+    N0 --> N44
+    N44 --> N45
+    N44 --> N46
+    N44 --> N47
+    N44 --> N48
+    N44 --> N49
+    N44 --> N50
+    N44 --> N51
+    N44 --> N52
+    N44 --> N53
+    N44 --> N54
+    N44 --> N55
+    N44 --> N56
+    N44 --> N57
+    N44 --> N58
+    N44 --> N59
+    N44 --> N60
+    N44 --> N61
+    N44 --> N62
+    N44 --> N63
+    N44 --> N64
+    N44 --> N65
+    N44 --> N66
+    N44 --> N67
+    N44 --> N68
+    N68 --> N69
+    N44 --> N70
+    N70 --> N71
+    N70 --> N72
+    N70 --> N73
+    N44 --> N74
+    N44 --> N75
+    N44 --> N76
+    N44 --> N77
+    N44 --> N78
+    N44 --> N79
+    N44 --> N80
+    N44 --> N81
+    N44 --> N82
+    N44 --> N83
+    N44 --> N84
+    N44 --> N85
+    N44 --> N86
+    N44 --> N87
+    N44 --> N88
+    N44 --> N89
+    N44 --> N90
+    N44 --> N91
+    N44 --> N92
+    N44 --> N93
+    N44 --> N94
+    N44 --> N95
+    N44 --> N96
+    N96 --> N97
+    N96 --> N98
+    N98 --> N99
+    N98 --> N100
+    N98 --> N101
+    N96 --> N102
+    N102 --> N103
+    N102 --> N104
+    N102 --> N105
+    N102 --> N106
+    N96 --> N107
+    N107 --> N108
+    N107 --> N109
+    N107 --> N110
+    N96 --> N111
+    N111 --> N112
+    N111 --> N113
+    N111 --> N114
+    N111 --> N115
+    N96 --> N116
+    N116 --> N117
+    N116 --> N118
+    N116 --> N119
+    N116 --> N120
+    N96 --> N121
+    N121 --> N122
+    N121 --> N123
+    N121 --> N124
+    N121 --> N125
+    N96 --> N126
+    N126 --> N127
+    N126 --> N128
+    N126 --> N129
+    N126 --> N130
+    N126 --> N131
+    N96 --> N132
+    N132 --> N133
+    N132 --> N134
+    N132 --> N135
+    N132 --> N136
+    N132 --> N137
+    N132 --> N138
+    N44 --> N139
+    N139 --> N140
+    N139 --> N141
+    N139 --> N142
+    N139 --> N143
+    N139 --> N144
+    N139 --> N145
+    N139 --> N146
+    N139 --> N147
+    N139 --> N148
+    N44 --> N149
+    N149 --> N150
+    N149 --> N151
+    N149 --> N152
+    N149 --> N153
+    N149 --> N154
+    N44 --> N155
+    N44 --> N156
+    N44 --> N157
+    N44 --> N158
+    N158 --> N159
+    N44 --> N160
+    N160 --> N161
+    N160 --> N162
+    N160 --> N163
+    N160 --> N164
+    N160 --> N165
+    N44 --> N166
+    N44 --> N167
+    N44 --> N168
+    N44 --> N169
+    N169 --> N170
+    N169 --> N171
+    N44 --> N172
+    N44 --> N173
+    N173 --> N174
+    N173 --> N175
+    N173 --> N176
+    N44 --> N177
+    N177 --> N178
+    N177 --> N179
+    N177 --> N180
+    N177 --> N181
+    N177 --> N182
+    N44 --> N183
+    N183 --> N184
+    N44 --> N185
+    N185 --> N186
+    N185 --> N187
+    N185 --> N188
+    N185 --> N189
+    N185 --> N190
+    N44 --> N191
+    N44 --> N192
+    N44 --> N193
+    N193 --> N194
+    N193 --> N195
+    N193 --> N196
+    N44 --> N197
+    N197 --> N198
+    N197 --> N199
+    N197 --> N200
+    N197 --> N201
+    N197 --> N202
+    N44 --> N203
+    N44 --> N204
+    N44 --> N205
+    N44 --> N206
+    N44 --> N207
+    N44 --> N208
+    N208 --> N209
+    N208 --> N210
+    N208 --> N211
+    N44 --> N212
+    N212 --> N213
+    N212 --> N214
+    N212 --> N215
+    N212 --> N216
+    N212 --> N217
+    N44 --> N218
+    N218 --> N219
+    N44 --> N220
+    N220 --> N221
+    N220 --> N222
+    N220 --> N223
+    N220 --> N224
+    N220 --> N225
+    N44 --> N226
+    N226 --> N227
+    N44 --> N228
+    N228 --> N229
+    N228 --> N230
+    N228 --> N231
+    N228 --> N232
+    N228 --> N233
+    N44 --> N234
+    N44 --> N235
+    N235 --> N236
+    N44 --> N237
+    N237 --> N238
+    N237 --> N239
+    N237 --> N240
+    N237 --> N241
+    N237 --> N242
+    N44 --> N243
+    N44 --> N244
+    N244 --> N245
+    N44 --> N246
+    N246 --> N247
+    N246 --> N248
+    N246 --> N249
+    N246 --> N250
+    N246 --> N251
+    N44 --> N252
+    N252 --> N253
+    N44 --> N254
+    N254 --> N255
+    N254 --> N256
+    N254 --> N257
+    N44 --> N258
+    N44 --> N259
+    N44 --> N260
+    N44 --> N261
+    N44 --> N262
+    N262 --> N263
+    N262 --> N264
+    N262 --> N265
+    N265 --> N266
+    N266 --> N267
+    N266 --> N268
+    N265 --> N269
+    N269 --> N270
+    N269 --> N271
+    N265 --> N272
+    N262 --> N273
+    N273 --> N274
+    N273 --> N275
+    N273 --> N276
+    N273 --> N277
+    N273 --> N278
+    N262 --> N279
+    N44 --> N280
+    N44 --> N281
+    N44 --> N282
+    N44 --> N283
+    N283 --> N284
+    N284 --> N285
+    N285 --> N286
+    N285 --> N287
+    N285 --> N288
+    N285 --> N289
+    N284 --> N290
+    N290 --> N291
+    N290 --> N292
+    N290 --> N293
+    N293 --> N294
+    N293 --> N295
+    N293 --> N296
+    N293 --> N297
+    N293 --> N298
+    N290 --> N299
+    N299 --> N300
+    N299 --> N301
+    N299 --> N302
+    N299 --> N303
+    N299 --> N304
+    N283 --> N305
+    N305 --> N306
+    N306 --> N307
+    N306 --> N308
+    N306 --> N309
+    N305 --> N310
+    N310 --> N311
+    N310 --> N312
+    N310 --> N313
+    N313 --> N314
+    N313 --> N315
+    N313 --> N316
+    N313 --> N317
+    N310 --> N318
+    N318 --> N319
+    N318 --> N320
+    N318 --> N321
+    N318 --> N322
+    N318 --> N323
+    N44 --> N324
+    N324 --> N325
+    N324 --> N326
+    N324 --> N327
+    N324 --> N328
+    N324 --> N329
+    N44 --> N330
+    N330 --> N331
+    N44 --> N332
+    N332 --> N333
+    N332 --> N334
+    N332 --> N335
+    N332 --> N336
+    N332 --> N337
+    N44 --> N338
+    N44 --> N339
+    N44 --> N340
+    N44 --> N341
+    N44 --> N342
+    N44 --> N343
+    N44 --> N344
+    N344 --> N345
+    N344 --> N346
+    N346 --> N347
+    N344 --> N348
+    N348 --> N349
+    N344 --> N350
+    N344 --> N351
+    N344 --> N352
+    N44 --> N353
+    N44 --> N354
+    N44 --> N355
+    N44 --> N356
+    N44 --> N357
+    N44 --> N358
+    N44 --> N359
+    N359 --> N360
+    N359 --> N361
+    N359 --> N362
+    N359 --> N363
+    N359 --> N364
+    N359 --> N365
+    N359 --> N366
+    N359 --> N367
+    N359 --> N368
+    N359 --> N369
+    N359 --> N370
+    N370 --> N371
+    N359 --> N372
+    N359 --> N373
+    N359 --> N374
+    N359 --> N375
+    N359 --> N376
+    N44 --> N377
+    N377 --> N378
+    N377 --> N379
+    N44 --> N380
+    N380 --> N381
+    N381 --> N382
+    N382 --> N383
+    N382 --> N384
+    N381 --> N385
+    N385 --> N386
+    N385 --> N387
+    N385 --> N388
+    N380 --> N389
+    N380 --> N390
+    N380 --> N391
+    N44 --> N392
+    N392 --> N393
+    N392 --> N394
+    N392 --> N395
+    N392 --> N396
+    N392 --> N397
+    N44 --> N398
+    N398 --> N399
+    N398 --> N400
+    N398 --> N401
+    N44 --> N402
+    N402 --> N403
+    N402 --> N404
+    N402 --> N405
+    N402 --> N406
+    N402 --> N407
+    N44 --> N408
+    N408 --> N409
+    N408 --> N410
+    N408 --> N411
+    N44 --> N412
+    N412 --> N413
+    N412 --> N414
+    N412 --> N415
+    N412 --> N416
+    N412 --> N417
+    N44 --> N418
+    N418 --> N419
+    N418 --> N420
+    N44 --> N421
+    N421 --> N422
+    N421 --> N423
+    N421 --> N424
+    N421 --> N425
+    N421 --> N426
+    N44 --> N427
+    N427 --> N428
+    N428 --> N429
+    N428 --> N430
+    N427 --> N431
+    N431 --> N432
+    N431 --> N433
+    N44 --> N434
+    N434 --> N435
+    N434 --> N436
+    N434 --> N437
+    N434 --> N438
+    N434 --> N439
+    N44 --> N440
+    N44 --> N441
+    N44 --> N442
+    N442 --> N443
+    N443 --> N444
+    N444 --> N445
+    N443 --> N446
+    N446 --> N447
+    N44 --> N448
+    N448 --> N449
+    N44 --> N450
+    N44 --> N451
+    N0 --> N452
+    N452 --> N453

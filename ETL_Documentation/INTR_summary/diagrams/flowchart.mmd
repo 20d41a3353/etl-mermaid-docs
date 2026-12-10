@@ -1,0 +1,104 @@
+flowchart TD
+    N0["Source outline"]
+    N1["L1 ImportFrom"]
+    N2["L2 ImportFrom"]
+    N3["L3 ImportFrom"]
+    N4["L4 Import"]
+    N5["L5 Import"]
+    N6["L6 ImportFrom"]
+    N7["L7 ImportFrom"]
+    N8["L9 Import"]
+    N9["L10 ImportFrom"]
+    N10["L11 ImportFrom"]
+    N11["L12 ImportFrom"]
+    N12["L13 ImportFrom"]
+    N13["L14 ImportFrom"]
+    N14["L19 Assign "]
+    N15["L20 Assign "]
+    N16["L23 FunctionDef main"]
+    N17["L25 Try"]
+    N18["L27 Assign SparkSession.builder.appName().getOrCreate_ SparkSession.builder.appName"]
+    N19["L29 Assign get_oracle_properties"]
+    N20["L32 Assign get_etl_date"]
+    N21["L33 Assign today.strftime"]
+    N22["L34 Assign getattr"]
+    N23["L35 Assign get_process_run_id_ len"]
+    N24["L36 Assign tables_to_read"]
+    N25["L38 Assign "]
+    N26["L39 Assign "]
+    N27["L42 Expr log_etl"]
+    N28["L61 Assign "]
+    N29["L78 Assign get_jdbc_url"]
+    N30["L79 Assign get_oracle_properties"]
+    N31["L80 Assign spark.read.jdbc"]
+    N32["L83 Assign result_df.select_ collect_list().alias_ collect_list_ struct"]
+    N33["L88 Assign summary_df.select_ lit().alias_ lit().alias_ lit_ lit"]
+    N34["L93 Assign final_df.selectExpr().first_ final_df.selectExpr"]
+    N35["L96 Expr log_etl"]
+    N36["L97 Expr log_etl"]
+    N37["L98 Expr print"]
+    N38["L99 Expr spark.stop"]
+    N39["L100 Expr sys.exit"]
+    N40["L102 Exception handler"]
+    N41["L103 Expr print"]
+    N42["L104 Expr log_etl"]
+    N43["L105 Expr log_etl"]
+    N44["L106 Expr traceback.print_exc"]
+    N45["L107 Try"]
+    N46["L108 Expr spark.stop"]
+    N47["L109 Exception handler"]
+    N48["L110 Pass"]
+    N49["L111 Expr sys.exit"]
+    N50["L114 If condition (see source)"]
+    N51["L115 Expr main"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N0 --> N11
+    N0 --> N12
+    N0 --> N13
+    N0 --> N14
+    N0 --> N15
+    N0 --> N16
+    N16 --> N17
+    N17 --> N18
+    N17 --> N19
+    N17 --> N20
+    N17 --> N21
+    N17 --> N22
+    N17 --> N23
+    N17 --> N24
+    N17 --> N25
+    N17 --> N26
+    N17 --> N27
+    N17 --> N28
+    N17 --> N29
+    N17 --> N30
+    N17 --> N31
+    N17 --> N32
+    N17 --> N33
+    N17 --> N34
+    N17 --> N35
+    N17 --> N36
+    N17 --> N37
+    N17 --> N38
+    N17 --> N39
+    N16 --> N40
+    N40 --> N41
+    N40 --> N42
+    N40 --> N43
+    N40 --> N44
+    N40 --> N45
+    N45 --> N46
+    N40 --> N47
+    N47 --> N48
+    N40 --> N49
+    N0 --> N50
+    N50 --> N51

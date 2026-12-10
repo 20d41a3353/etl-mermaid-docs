@@ -1,0 +1,126 @@
+flowchart TD
+    N0["Source outline"]
+    N1["L1 ImportFrom"]
+    N2["L2 ImportFrom"]
+    N3["L3 ImportFrom"]
+    N4["L4 Import"]
+    N5["L5 Import"]
+    N6["L6 ImportFrom"]
+    N7["L7 ImportFrom"]
+    N8["L9 Import"]
+    N9["L10 ImportFrom"]
+    N10["L11 ImportFrom"]
+    N11["L12 ImportFrom"]
+    N12["L13 ImportFrom"]
+    N13["L14 ImportFrom"]
+    N14["L15 ImportFrom"]
+    N15["L16 ImportFrom"]
+    N16["L17 ImportFrom"]
+    N17["L19 Assign "]
+    N18["L20 Assign "]
+    N19["L22 FunctionDef main"]
+    N20["L24 Try"]
+    N21["L25 Assign get_hdfs_base"]
+    N22["L26 Assign SparkSession.builder.appName().getOrCreate_ SparkSession.builder.appName"]
+    N23["L28 Assign get_oracle_properties"]
+    N24["L30 Assign tables_to_read"]
+    N25["L31 Assign "]
+    N26["L32 Assign "]
+    N27["L34 Assign get_etl_date"]
+    N28["L35 Assign today.strftime"]
+    N29["L36 Assign getattr"]
+    N30["L37 Assign get_process_run_id_ len"]
+    N31["L38 Expr print"]
+    N32["L40 Expr print"]
+    N33["L41 Expr print"]
+    N34["L42 Expr log_etl"]
+    N35["L44 Assign "]
+    N36["L50 Assign get_jdbc_url"]
+    N37["L51 Assign get_oracle_properties"]
+    N38["L53 Assign read_oracle"]
+    N39["L54 Assign result_df.select_ collect_list().alias_ collect_list_ struct"]
+    N40["L58 Assign summary_df.select_ lit().alias_ lit().alias_ lit_ lit"]
+    N41["L62 Assign final_df.selectExpr().first_ final_df.selectExpr"]
+    N42["L64 Expr log_etl"]
+    N43["L65 Expr log_etl"]
+    N44["L66 Expr print"]
+    N45["L67 Try"]
+    N46["L68 Expr suspense_track"]
+    N47["L69 Exception handler"]
+    N48["L70 Expr print"]
+    N49["L73 Expr spark.stop"]
+    N50["L74 Expr sys.exit"]
+    N51["L78 Exception handler"]
+    N52["L79 Expr print"]
+    N53["L80 Expr log_etl"]
+    N54["L81 Expr log_etl"]
+    N55["L82 Expr traceback.print_exc"]
+    N56["L83 Try"]
+    N57["L84 Expr spark.stop"]
+    N58["L85 Exception handler"]
+    N59["L86 Pass"]
+    N60["L87 Expr sys.exit"]
+    N61["L90 If condition (see source)"]
+    N62["L91 Expr main"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N0 --> N11
+    N0 --> N12
+    N0 --> N13
+    N0 --> N14
+    N0 --> N15
+    N0 --> N16
+    N0 --> N17
+    N0 --> N18
+    N0 --> N19
+    N19 --> N20
+    N20 --> N21
+    N20 --> N22
+    N20 --> N23
+    N20 --> N24
+    N20 --> N25
+    N20 --> N26
+    N20 --> N27
+    N20 --> N28
+    N20 --> N29
+    N20 --> N30
+    N20 --> N31
+    N20 --> N32
+    N20 --> N33
+    N20 --> N34
+    N20 --> N35
+    N20 --> N36
+    N20 --> N37
+    N20 --> N38
+    N20 --> N39
+    N20 --> N40
+    N20 --> N41
+    N20 --> N42
+    N20 --> N43
+    N20 --> N44
+    N20 --> N45
+    N45 --> N46
+    N20 --> N47
+    N47 --> N48
+    N20 --> N49
+    N20 --> N50
+    N19 --> N51
+    N51 --> N52
+    N51 --> N53
+    N51 --> N54
+    N51 --> N55
+    N51 --> N56
+    N56 --> N57
+    N51 --> N58
+    N58 --> N59
+    N51 --> N60
+    N0 --> N61
+    N61 --> N62

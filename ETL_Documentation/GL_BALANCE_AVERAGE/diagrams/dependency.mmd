@@ -1,0 +1,30 @@
+flowchart LR
+    N0["src/Scripts/GL_BALANCE_AVERAGE.py"]
+    N1["common/constants.py"]
+    N2["common/create_path_if_not_exists.py"]
+    N3["common/createSpark.py"]
+    N4["common/dateUtil.py"]
+    N5["common/fileUtil.py"]
+    N6["common/log_etl_modified.py"]
+    N7["common/processRun.py"]
+    N8["common/properties.py"]
+    N9["common/read_write_oracle.py"]
+    N10["common/sql_deletion.py"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N4 --> N8
+    N5 --> N4
+    N5 --> N8
+    N6 --> N8
+    N6 --> N9
+    N7 --> N8
+    N9 --> N8
+    N10 --> N8

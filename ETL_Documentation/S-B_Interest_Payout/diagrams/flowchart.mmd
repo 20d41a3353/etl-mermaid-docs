@@ -1,0 +1,64 @@
+flowchart TD
+    N0["Source outline"]
+    N1["L1 Import"]
+    N2["L2 ImportFrom"]
+    N3["L6 ImportFrom"]
+    N4["L7 ImportFrom"]
+    N5["L8 ImportFrom"]
+    N6["L9 ImportFrom"]
+    N7["L10 ImportFrom"]
+    N8["L11 ImportFrom"]
+    N9["L15 FunctionDef main"]
+    N10["L18 Assign etl_date.strftime"]
+    N11["L19 Assign etl_date.strftime"]
+    N12["L20 Expr print"]
+    N13["L21 Assign datetime.strptime"]
+    N14["L22 Expr print"]
+    N15["L23 Assign date_obj.strftime().upper_ date_obj.strftime"]
+    N16["L24 Expr print"]
+    N17["L28 Expr print"]
+    N18["L30 Assign "]
+    N19["L31 Assign "]
+    N20["L88 Assign read_oracle"]
+    N21["L89 Expr print"]
+    N22["L90 Expr print_ records.count"]
+    N23["L93 Assign etl_date.strftime"]
+    N24["L94 Expr logging.info"]
+    N25["L95 Expr create_path_if_not_exists"]
+    N26["L96 Expr write_csv_with_filename"]
+    N27["L100 If condition (see source)"]
+    N28["L102 Assign get_hdfs_base"]
+    N29["L104 Assign create_spark_session"]
+    N30["L105 Assign get_etl_date"]
+    N31["L107 Expr main"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N9 --> N10
+    N9 --> N11
+    N9 --> N12
+    N9 --> N13
+    N9 --> N14
+    N9 --> N15
+    N9 --> N16
+    N9 --> N17
+    N9 --> N18
+    N9 --> N19
+    N9 --> N20
+    N9 --> N21
+    N9 --> N22
+    N9 --> N23
+    N9 --> N24
+    N9 --> N25
+    N9 --> N26
+    N0 --> N27
+    N27 --> N28
+    N27 --> N29
+    N27 --> N30
+    N27 --> N31

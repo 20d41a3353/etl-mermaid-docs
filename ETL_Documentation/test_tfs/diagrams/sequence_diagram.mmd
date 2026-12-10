@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant P as Pipeline source
+    participant U as Call sites
+    Note over P,U: Lexical order only - not runtime sequence
+    P->>U: L40 get_hdfs_base
+    P->>U: L41 create_spark_session
+    P->>U: L42 spark.conf.set
+    P->>U: L46 get_etl_date
+    P->>U: L48 trickel_feed_func

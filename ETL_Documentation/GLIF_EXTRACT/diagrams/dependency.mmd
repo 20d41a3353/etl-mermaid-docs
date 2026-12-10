@@ -1,0 +1,17 @@
+flowchart LR
+    N0["src/Scripts/GLIF_EXTRACT.py"]
+    N1["common/constants.py"]
+    N2["common/createSpark.py"]
+    N3["common/dateUtil.py"]
+    N4["common/fileUtil.py"]
+    N5["common/processRun.py"]
+    N6["common/properties.py"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N3 --> N6
+    N4 --> N3
+    N4 --> N6
+    N5 --> N6

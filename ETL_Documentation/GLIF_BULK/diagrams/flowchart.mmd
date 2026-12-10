@@ -1,0 +1,486 @@
+flowchart TD
+    N0["Source outline"]
+    N1["L1 Import"]
+    N2["L2 ImportFrom"]
+    N3["L3 Import"]
+    N4["L4 Import"]
+    N5["L5 ImportFrom"]
+    N6["L6 ImportFrom"]
+    N7["L7 ImportFrom"]
+    N8["L8 ImportFrom"]
+    N9["L9 ImportFrom"]
+    N10["L10 Import"]
+    N11["L11 ImportFrom"]
+    N12["L12 ImportFrom"]
+    N13["L13 Import"]
+    N14["L14 Import"]
+    N15["L16 ImportFrom"]
+    N16["L17 ImportFrom"]
+    N17["L18 ImportFrom"]
+    N18["L19 ImportFrom"]
+    N19["L20 ImportFrom"]
+    N20["L21 Import"]
+    N21["L22 ImportFrom"]
+    N22["L23 ImportFrom"]
+    N23["L25 ImportFrom"]
+    N24["L26 ImportFrom"]
+    N25["L27 ImportFrom"]
+    N26["L28 ImportFrom"]
+    N27["L29 ImportFrom"]
+    N28["L30 ImportFrom"]
+    N29["L31 ImportFrom"]
+    N30["L32 ImportFrom"]
+    N31["L33 ImportFrom"]
+    N32["L34 ImportFrom"]
+    N33["L35 ImportFrom"]
+    N34["L36 ImportFrom"]
+    N35["L37 ImportFrom"]
+    N36["L38 ImportFrom"]
+    N37["L42 ImportFrom"]
+    N38["L43 ImportFrom"]
+    N39["L44 FunctionDef main"]
+    N40["L45 Expr print"]
+    N41["L47 Try"]
+    N42["L48 Assign get_hdfs_base"]
+    N43["L49 Assign "]
+    N44["L51 Assign datetime.strptime"]
+    N45["L52 Assign date_obj.strftime"]
+    N46["L53 Assign date_obj.strftime().upper_ date_obj.strftime"]
+    N47["L54 Assign date_obj.strftime"]
+    N48["L55 Assign date_obj.strftime().upper_ date_obj.strftime"]
+    N49["L56 Expr print"]
+    N50["L58 Assign get_etl_date"]
+    N51["L59 Assign today.strftime"]
+    N52["L60 Assign "]
+    N53["L62 Assign "]
+    N54["L63 Assign get_run_id"]
+    N55["L64 Assign setup_logger"]
+    N56["L65 Assign get_process_run_id_ len"]
+    N57["L66 Expr log_etl"]
+    N58["L69 Assign create_spark_session"]
+    N59["L72 Assign "]
+    N60["L73 Assign "]
+    N61["L75 Assign "]
+    N62["L76 Assign "]
+    N63["L78 Exception handler"]
+    N64["L79 Expr print"]
+    N65["L81 Try"]
+    N66["L82 Expr log_etl"]
+    N67["L84 Assign "]
+    N68["L85 Assign read_oracle"]
+    N69["L90 Assign control_file_master_df.select().collect_ control_file_master_df.select"]
+    N70["L92 If condition (see source)"]
+    N71["L93 Expr log_etl"]
+    N72["L94 Expr print"]
+    N73["L95 Expr log_etl"]
+    N74["L96 Expr spark.stop"]
+    N75["L97 Expr sys.exit"]
+    N76["L99 Assign "]
+    N77["L101 Assign defaultdict"]
+    N78["L103 For"]
+    N79["L104 Assign re.match"]
+    N80["L105 If condition (see source)"]
+    N81["L106 Assign match.group"]
+    N82["L107 Expr _.append"]
+    N83["L109 Assign "]
+    N84["L110 For"]
+    N85["L111 Assign "]
+    N86["L112 Expr all_paths.extend"]
+    N87["L114 Assign read_patterns"]
+    N88["L115 If condition (see source)"]
+    N89["L116 Expr log_etl"]
+    N90["L117 Expr print"]
+    N91["L118 Expr log_etl"]
+    N92["L119 Expr spark.stop"]
+    N93["L120 Expr sys.exit"]
+    N94["L122 Expr print"]
+    N95["L123 Expr log_etl"]
+    N96["L124 Exception handler"]
+    N97["L125 Expr print"]
+    N98["L126 Expr log_etl"]
+    N99["L130 Try"]
+    N100["L131 Expr log_etl"]
+    N101["L132 Assign spark.read.format().load().withColumn_ regexp_replace_ spark.read.format().load_ substring_index_ input_file_name_ spark.read.format"]
+    N102["L134 Assign df_raw.groupBy().agg_ count().alias_ df_raw.groupBy_ count"]
+    N103["L135 Expr log_etl"]
+    N104["L136 Exception handler"]
+    N105["L137 Expr print"]
+    N106["L138 Expr log_etl"]
+    N107["L140 Try"]
+    N108["L141 Expr log_etl"]
+    N109["L142 Assign control_file_master_df.alias().join().select_ col_ col().cast_ col().alias_ control_file_master_df.alias().join_ file_count_df.alias_ col_"]
+    N110["L155 Assign comparison_df.withColumn_ F.when_ col_ col"]
+    N111["L158 Assign comparison_df.filter_ col().isNotNull_ col().isNotNull_ col_ col"]
+    N112["L160 Assign comparison_df.filter_ col().isNull_ col().isNull_ col().isNull_ col_ col_ col"]
+    N113["L161 Assign unmatched_files.count"]
+    N114["L163 Assign unmatched_files._jdf.showString"]
+    N115["L164 If condition (see source)"]
+    N116["L165 Expr log_etl"]
+    N117["L166 Expr log_etl"]
+    N118["L170 Assign get_oracle_properties"]
+    N119["L171 Assign spark._sc._gateway.jvm.java.sql.DriverManager.getConnection"]
+    N120["L176 Expr conn.setAutoCommit"]
+    N121["L177 Assign "]
+    N122["L184 Assign conn.prepareStatement"]
+    N123["L185 For"]
+    N124["L186 Expr stmt.setInt_ int"]
+    N125["L187 Expr stmt.setString"]
+    N126["L188 Expr stmt.setString"]
+    N127["L189 Expr stmt.setString"]
+    N128["L190 Expr stmt.addBatch"]
+    N129["L191 Expr stmt.executeBatch"]
+    N130["L192 Expr conn.commit"]
+    N131["L193 Expr stmt.close"]
+    N132["L194 Expr conn.close"]
+    N133["L195 Expr log_etl"]
+    N134["L196 Exception handler"]
+    N135["L197 Expr print"]
+    N136["L198 Expr log_etl"]
+    N137["L201 Try"]
+    N138["L202 Expr log_etl"]
+    N139["L203 Assign "]
+    N140["L204 Assign read_oracle"]
+    N141["L206 Assign parameters.collect"]
+    N142["L208 Assign "]
+    N143["L209 Assign "]
+    N144["L210 For"]
+    N145["L211 If condition (see source)"]
+    N146["L212 Assign "]
+    N147["L214 Expr columns.append"]
+    N148["L215 Assign int"]
+    N149["L216 Assign int"]
+    N150["L217 Assign "]
+    N151["L218 Assign transformed_df.withColumn_ trim_ substring_ col"]
+    N152["L228 Expr print"]
+    N153["L229 Expr log_etl"]
+    N154["L231 Exception handler"]
+    N155["L232 Expr print"]
+    N156["L233 Expr log_etl"]
+    N157["L234 Try"]
+    N158["L236 Expr log_etl"]
+    N159["L237 Assign transformed_df.drop"]
+    N160["L238 Assign transformed_df.withColumn().withColumn().withColumn().withColumn_ regexp_replace_ transformed_df.withColumn().withColumn().withColumn_ col"]
+    N161["L260 Assign F.create_map_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit_ F.lit"]
+    N162["L269 Assign "]
+    N163["L272 FunctionDef decode_signed_amount"]
+    N164["L273 Assign F.substring_ F.col"]
+    N165["L275 Assign F.concat_ F.expr"]
+    N166["L281 Assign F.when().otherwise_ F.when_ sign_char.isin"]
+    N167["L283 Return amount_str.cast"]
+    N168["L287 Assign "]
+    N169["L292 Assign transformed_df.select_ decode_signed_amount().alias_ F.col_ decode_signed_amount"]
+    N170["L301 Assign transformed_df.withColumns_ when().otherwise_ col_ when_ col_ col"]
+    N171["L308 Assign transformed_df.select"]
+    N172["L310 Assign transformed_df.withColumn().withColumn().withColumn_ col().cast_ transformed_df.withColumn().withColumn_ col().cast_ col_ transformed_df.w"]
+    N173["L311 Expr log_etl"]
+    N174["L313 Exception handler"]
+    N175["L314 Expr print"]
+    N176["L315 Expr log_etl"]
+    N177["L318 Try"]
+    N178["L319 Expr log_etl"]
+    N179["L321 Assign "]
+    N180["L322 Assign create_path_if_not_exists"]
+    N181["L323 Expr print"]
+    N182["L325 Expr transformed_df.write.format().mode().save_ transformed_df.write.format().mode_ transformed_df.write.format"]
+    N183["L328 Assign spark.read.format().load().count_ spark.read.format().load_ spark.read.format"]
+    N184["L329 Expr print"]
+    N185["L330 Expr log_etl"]
+    N186["L332 Exception handler"]
+    N187["L333 Expr print"]
+    N188["L334 Expr log_etl"]
+    N189["L336 Try"]
+    N190["L337 Expr log_etl"]
+    N191["L338 Expr java_import"]
+    N192["L339 Expr java_import"]
+    N193["L340 Assign spark._jvm.FileSystem.get_ spark._jsc.hadoopConfiguration"]
+    N194["L341 Assign "]
+    N195["L342 Assign len"]
+    N196["L343 Assign spark._jvm.Path"]
+    N197["L344 Assign spark._jvm.Path"]
+    N198["L345 If condition (see source)"]
+    N199["L346 Expr fs.mkdirs"]
+    N200["L347 Assign fs.create"]
+    N201["L348 Assign _.join"]
+    N202["L350 Assign "]
+    N203["L351 Expr print"]
+    N204["L352 Expr out_stream.write_ bytearray"]
+    N205["L353 Expr out_stream.close"]
+    N206["L355 If condition (see source)"]
+    N207["L356 If condition (see source)"]
+    N208["L357 Expr print"]
+    N209["L358 Expr print"]
+    N210["L356 orelse"]
+    N211["L360 Expr print"]
+    N212["L361 Expr print"]
+    N213["L363 Expr spark.stop"]
+    N214["L364 Expr sys.exit"]
+    N215["L365 Expr log_etl"]
+    N216["L366 Expr spark.stop"]
+    N217["L367 Expr sys.exit"]
+    N218["L369 Exception handler"]
+    N219["L370 Expr log_etl"]
+    N220["L371 Expr print"]
+    N221["L377 If condition (see source)"]
+    N222["L378 Try"]
+    N223["L380 Assign get_hdfs_base"]
+    N224["L381 Assign create_spark_session"]
+    N225["L382 Assign "]
+    N226["L383 Assign get_etl_date"]
+    N227["L384 Assign today.strftime"]
+    N228["L385 Assign "]
+    N229["L390 Assign datetime.strptime"]
+    N230["L391 Assign datetime.strptime"]
+    N231["L393 Assign "]
+    N232["L395 Assign "]
+    N233["L397 While condition (see source)"]
+    N234["L398 Expr generated_dates.append_ current_date.strftime"]
+    N235["L399 AugAssign"]
+    N236["L401 Expr print"]
+    N237["L403 For"]
+    N238["L404 Expr main"]
+    N239["L406 Exception handler"]
+    N240["L407 Expr print"]
+    N241["L408 Expr spark.stop"]
+    N242["L409 Expr sys.exit"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N0 --> N11
+    N0 --> N12
+    N0 --> N13
+    N0 --> N14
+    N0 --> N15
+    N0 --> N16
+    N0 --> N17
+    N0 --> N18
+    N0 --> N19
+    N0 --> N20
+    N0 --> N21
+    N0 --> N22
+    N0 --> N23
+    N0 --> N24
+    N0 --> N25
+    N0 --> N26
+    N0 --> N27
+    N0 --> N28
+    N0 --> N29
+    N0 --> N30
+    N0 --> N31
+    N0 --> N32
+    N0 --> N33
+    N0 --> N34
+    N0 --> N35
+    N0 --> N36
+    N0 --> N37
+    N0 --> N38
+    N0 --> N39
+    N39 --> N40
+    N39 --> N41
+    N41 --> N42
+    N41 --> N43
+    N41 --> N44
+    N41 --> N45
+    N41 --> N46
+    N41 --> N47
+    N41 --> N48
+    N41 --> N49
+    N41 --> N50
+    N41 --> N51
+    N41 --> N52
+    N41 --> N53
+    N41 --> N54
+    N41 --> N55
+    N41 --> N56
+    N41 --> N57
+    N41 --> N58
+    N41 --> N59
+    N41 --> N60
+    N41 --> N61
+    N41 --> N62
+    N39 --> N63
+    N63 --> N64
+    N39 --> N65
+    N65 --> N66
+    N65 --> N67
+    N65 --> N68
+    N65 --> N69
+    N65 --> N70
+    N70 --> N71
+    N70 --> N72
+    N70 --> N73
+    N70 --> N74
+    N70 --> N75
+    N65 --> N76
+    N65 --> N77
+    N65 --> N78
+    N78 --> N79
+    N78 --> N80
+    N80 --> N81
+    N80 --> N82
+    N65 --> N83
+    N65 --> N84
+    N84 --> N85
+    N84 --> N86
+    N65 --> N87
+    N65 --> N88
+    N88 --> N89
+    N88 --> N90
+    N88 --> N91
+    N88 --> N92
+    N88 --> N93
+    N65 --> N94
+    N65 --> N95
+    N39 --> N96
+    N96 --> N97
+    N96 --> N98
+    N39 --> N99
+    N99 --> N100
+    N99 --> N101
+    N99 --> N102
+    N99 --> N103
+    N39 --> N104
+    N104 --> N105
+    N104 --> N106
+    N39 --> N107
+    N107 --> N108
+    N107 --> N109
+    N107 --> N110
+    N107 --> N111
+    N107 --> N112
+    N107 --> N113
+    N107 --> N114
+    N107 --> N115
+    N115 --> N116
+    N115 --> N117
+    N107 --> N118
+    N107 --> N119
+    N107 --> N120
+    N107 --> N121
+    N107 --> N122
+    N107 --> N123
+    N123 --> N124
+    N123 --> N125
+    N123 --> N126
+    N123 --> N127
+    N123 --> N128
+    N107 --> N129
+    N107 --> N130
+    N107 --> N131
+    N107 --> N132
+    N107 --> N133
+    N39 --> N134
+    N134 --> N135
+    N134 --> N136
+    N39 --> N137
+    N137 --> N138
+    N137 --> N139
+    N137 --> N140
+    N137 --> N141
+    N137 --> N142
+    N137 --> N143
+    N137 --> N144
+    N144 --> N145
+    N145 --> N146
+    N145 --> N147
+    N145 --> N148
+    N145 --> N149
+    N145 --> N150
+    N145 --> N151
+    N137 --> N152
+    N137 --> N153
+    N39 --> N154
+    N154 --> N155
+    N154 --> N156
+    N39 --> N157
+    N157 --> N158
+    N157 --> N159
+    N157 --> N160
+    N157 --> N161
+    N157 --> N162
+    N157 --> N163
+    N163 --> N164
+    N163 --> N165
+    N163 --> N166
+    N163 --> N167
+    N157 --> N168
+    N157 --> N169
+    N157 --> N170
+    N157 --> N171
+    N157 --> N172
+    N157 --> N173
+    N39 --> N174
+    N174 --> N175
+    N174 --> N176
+    N39 --> N177
+    N177 --> N178
+    N177 --> N179
+    N177 --> N180
+    N177 --> N181
+    N177 --> N182
+    N177 --> N183
+    N177 --> N184
+    N177 --> N185
+    N39 --> N186
+    N186 --> N187
+    N186 --> N188
+    N39 --> N189
+    N189 --> N190
+    N189 --> N191
+    N189 --> N192
+    N189 --> N193
+    N189 --> N194
+    N189 --> N195
+    N189 --> N196
+    N189 --> N197
+    N189 --> N198
+    N198 --> N199
+    N189 --> N200
+    N189 --> N201
+    N189 --> N202
+    N189 --> N203
+    N189 --> N204
+    N189 --> N205
+    N189 --> N206
+    N206 --> N207
+    N207 --> N208
+    N207 --> N209
+    N206 --> N210
+    N210 --> N211
+    N210 --> N212
+    N206 --> N213
+    N206 --> N214
+    N189 --> N215
+    N189 --> N216
+    N189 --> N217
+    N39 --> N218
+    N218 --> N219
+    N218 --> N220
+    N0 --> N221
+    N221 --> N222
+    N222 --> N223
+    N222 --> N224
+    N222 --> N225
+    N222 --> N226
+    N222 --> N227
+    N222 --> N228
+    N222 --> N229
+    N222 --> N230
+    N222 --> N231
+    N222 --> N232
+    N222 --> N233
+    N233 --> N234
+    N233 --> N235
+    N222 --> N236
+    N222 --> N237
+    N237 --> N238
+    N221 --> N239
+    N239 --> N240
+    N239 --> N241
+    N239 --> N242

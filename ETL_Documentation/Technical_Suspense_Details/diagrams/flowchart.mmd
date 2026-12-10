@@ -1,0 +1,244 @@
+flowchart TD
+    N0["Source outline"]
+    N1["L1 Import"]
+    N2["L2 ImportFrom"]
+    N3["L3 ImportFrom"]
+    N4["L4 Import"]
+    N5["L5 ImportFrom"]
+    N6["L6 Import"]
+    N7["L7 ImportFrom"]
+    N8["L8 ImportFrom"]
+    N9["L9 ImportFrom"]
+    N10["L10 ImportFrom"]
+    N11["L11 ImportFrom"]
+    N12["L15 Assign "]
+    N13["L16 Assign "]
+    N14["L19 Assign "]
+    N15["L20 Assign "]
+    N16["L21 Assign "]
+    N17["L22 Assign "]
+    N18["L23 Assign "]
+    N19["L24 Assign "]
+    N20["L25 Assign "]
+    N21["L26 Assign "]
+    N22["L29 Assign "]
+    N23["L30 Assign "]
+    N24["L31 Assign get_hdfs_base"]
+    N25["L34 Assign "]
+    N26["L36 FunctionDef path_builder"]
+    N27["L37 Assign etl_date.strftime().upper_ etl_date.strftime"]
+    N28["L38 Assign "]
+    N29["L39 Assign etl_date.strftime"]
+    N30["L40 Assign etl_date.strftime"]
+    N31["L41 Assign "]
+    N32["L42 Return "]
+    N33["L45 FunctionDef generate_ciba_details_report"]
+    N34["L46 Assign path_builder"]
+    N35["L48 Expr print"]
+    N36["L50 Try"]
+    N37["L51 Expr log_etl"]
+    N38["L52 Assign spark.read.format().load().filter_ spark.read.format().load_ col_ spark.read.format"]
+    N39["L53 Expr log_etl"]
+    N40["L54 Exception handler"]
+    N41["L55 Expr log_etl"]
+    N42["L56 Expr print"]
+    N43["L57 Expr spark.stop"]
+    N44["L58 Expr sys.exit"]
+    N45["L61 Try"]
+    N46["L62 Expr log_etl"]
+    N47["L63 Assign journal_df.groupBy().agg().filter().select().distinct_ journal_df.groupBy().agg().filter().select_ journal_df.groupBy().agg().filter_ journ"]
+    N48["L69 Assign journal_df.groupBy().agg().filter().withColumn().select().distinct_ journal_df.groupBy().agg().filter().withColumn().select_ journal_df.gro"]
+    N49["L81 Assign unbalanced_journals.groupBy().agg().filter().select().distinct_ unbalanced_journals.groupBy().agg().filter().select_ unbalanced_journals.gr"]
+    N50["L86 Assign unbalanced_journals.join().select_ unbalanced_journals.join"]
+    N51["L92 Assign final_unbalanced_journals.collect"]
+    N52["L93 If condition (see source)"]
+    N53["L94 Assign spark.sparkContext.broadcast"]
+    N54["L95 Assign spark.read.format().load().filter().select_ spark.read.format().load().filter_ col().isin_ spark.read.format().load_ col_ spark.read.format"]
+    N55["L98 Expr log_etl"]
+    N56["L93 orelse"]
+    N57["L100 Assign spark.createDataFrame"]
+    N58["L101 Expr log_etl"]
+    N59["L102 Exception handler"]
+    N60["L103 Expr log_etl"]
+    N61["L104 Expr print"]
+    N62["L105 Expr spark.stop"]
+    N63["L106 Expr sys.exit"]
+    N64["L107 Expr print"]
+    N65["L109 Try"]
+    N66["L110 Expr log_etl"]
+    N67["L111 Expr final_result_df.write.format().option().option().option().mode().save_ final_result_df.write.format().option().option().option().mode_ final"]
+    N68["L118 Expr log_etl"]
+    N69["L120 Exception handler"]
+    N70["L121 Expr log_etl"]
+    N71["L122 Expr print"]
+    N72["L123 Expr spark.stop"]
+    N73["L124 Expr sys.exit"]
+    N74["L128 FunctionDef generate_technical_suspense_report"]
+    N75["L130 Assign path_builder"]
+    N76["L132 Expr print"]
+    N77["L136 Assign spark.read.format().load().filter_ spark.read.format().load_ col_ spark.read.format"]
+    N78["L138 Expr base_df.cache"]
+    N79["L139 Assign etl_date.strftime"]
+    N80["L140 Assign etl_date.strftime"]
+    N81["L143 Assign base_df.filter_ col().isNotNull_ col"]
+    N82["L145 Assign base_df.filter_ col().isNull_ col"]
+    N83["L153 Assign batch_df.groupBy().agg().filter().select().distinct_ batch_df.groupBy().agg().filter().select_ batch_df.groupBy().agg().filter_ batch_df.g"]
+    N84["L159 Assign getattr_ unbalanced_batches.collect"]
+    N85["L161 If condition (see source)"]
+    N86["L163 Assign spark.read.format().load().filter_ col().isin_ spark.read.format().load_ col_ spark.read.format"]
+    N87["L161 orelse"]
+    N88["L168 Assign spark.createDataFrame"]
+    N89["L176 Assign journal_df.groupBy().agg().filter().select().distinct_ journal_df.groupBy().agg().filter().select_ journal_df.groupBy().agg().filter_ jour"]
+    N90["L182 Assign getattr_ unbalanced_journals.collect"]
+    N91["L184 If condition (see source)"]
+    N92["L186 Assign spark.read.format().load().filter_ col().isin_ spark.read.format().load_ col_ spark.read.format"]
+    N93["L184 orelse"]
+    N94["L191 Assign spark.createDataFrame"]
+    N95["L196 Assign getattr_ unbalanced_batches.collect_ getattr"]
+    N96["L198 Assign getattr_ unbalanced_journals.collect_ getattr"]
+    N97["L200 Assign batch_branches.union"]
+    N98["L202 Expr print_ len"]
+    N99["L206 Expr unbalanced_batches_df.cache"]
+    N100["L208 Expr unbalanced_journals_df.cache"]
+    N101["L217 For"]
+    N102["L219 Expr print"]
+    N103["L223 Assign unbalanced_batches_df.filter_ col"]
+    N104["L225 Assign unbalanced_journals_df.filter_ col"]
+    N105["L229 Assign "]
+    N106["L235 Expr branch_batch_df.write.format().option().option().option().mode().save_ branch_batch_df.write.format().option().option().option().mode_ branc"]
+    N107["L244 Expr branch_journal_df.write.format().option().option().option().mode().save_ branch_journal_df.write.format().option().option().option().mode_ b"]
+    N108["L256 Expr base_df.unpersist"]
+    N109["L258 Expr unbalanced_batches_df.unpersist"]
+    N110["L260 Expr unbalanced_journals_df.unpersist"]
+    N111["L262 Expr print"]
+    N112["L266 FunctionDef main"]
+    N113["L268 Assign create_spark_session"]
+    N114["L270 Assign get_etl_date"]
+    N115["L273 Assign "]
+    N116["L274 Assign etl_date.strftime"]
+    N117["L275 Assign get_process_run_id_ len"]
+    N118["L277 Expr print"]
+    N119["L280 Expr generate_ciba_details_report"]
+    N120["L284 If condition (see source)"]
+    N121["L285 Expr main"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N0 --> N11
+    N0 --> N12
+    N0 --> N13
+    N0 --> N14
+    N0 --> N15
+    N0 --> N16
+    N0 --> N17
+    N0 --> N18
+    N0 --> N19
+    N0 --> N20
+    N0 --> N21
+    N0 --> N22
+    N0 --> N23
+    N0 --> N24
+    N0 --> N25
+    N0 --> N26
+    N26 --> N27
+    N26 --> N28
+    N26 --> N29
+    N26 --> N30
+    N26 --> N31
+    N26 --> N32
+    N0 --> N33
+    N33 --> N34
+    N33 --> N35
+    N33 --> N36
+    N36 --> N37
+    N36 --> N38
+    N36 --> N39
+    N33 --> N40
+    N40 --> N41
+    N40 --> N42
+    N40 --> N43
+    N40 --> N44
+    N33 --> N45
+    N45 --> N46
+    N45 --> N47
+    N45 --> N48
+    N45 --> N49
+    N45 --> N50
+    N45 --> N51
+    N45 --> N52
+    N52 --> N53
+    N52 --> N54
+    N52 --> N55
+    N45 --> N56
+    N56 --> N57
+    N56 --> N58
+    N33 --> N59
+    N59 --> N60
+    N59 --> N61
+    N59 --> N62
+    N59 --> N63
+    N33 --> N64
+    N33 --> N65
+    N65 --> N66
+    N65 --> N67
+    N65 --> N68
+    N33 --> N69
+    N69 --> N70
+    N69 --> N71
+    N69 --> N72
+    N69 --> N73
+    N0 --> N74
+    N74 --> N75
+    N74 --> N76
+    N74 --> N77
+    N74 --> N78
+    N74 --> N79
+    N74 --> N80
+    N74 --> N81
+    N74 --> N82
+    N74 --> N83
+    N74 --> N84
+    N74 --> N85
+    N85 --> N86
+    N74 --> N87
+    N87 --> N88
+    N74 --> N89
+    N74 --> N90
+    N74 --> N91
+    N91 --> N92
+    N74 --> N93
+    N93 --> N94
+    N74 --> N95
+    N74 --> N96
+    N74 --> N97
+    N74 --> N98
+    N74 --> N99
+    N74 --> N100
+    N74 --> N101
+    N101 --> N102
+    N101 --> N103
+    N101 --> N104
+    N101 --> N105
+    N101 --> N106
+    N101 --> N107
+    N74 --> N108
+    N74 --> N109
+    N74 --> N110
+    N74 --> N111
+    N0 --> N112
+    N112 --> N113
+    N112 --> N114
+    N112 --> N115
+    N112 --> N116
+    N112 --> N117
+    N112 --> N118
+    N112 --> N119
+    N0 --> N120
+    N120 --> N121

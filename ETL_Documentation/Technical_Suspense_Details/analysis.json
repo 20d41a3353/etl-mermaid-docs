@@ -1,0 +1,4398 @@
+{
+  "src/Scripts/Technical_Suspense_Details.py": {
+    "imports": [
+      "common.constants",
+      "common.constants.Process",
+      "common.createSpark",
+      "common.createSpark.create_spark_session",
+      "common.dateUtil",
+      "common.dateUtil.get_etl_date",
+      "common.fileUtil",
+      "common.fileUtil.get_hdfs_base",
+      "common.log_etl_modified",
+      "common.log_etl_modified.log_etl",
+      "common.processRun",
+      "common.processRun.get_process_run_id",
+      "datetime",
+      "datetime.datetime",
+      "pyspark.sql.functions",
+      "pyspark.sql.functions.col",
+      "pyspark.sql.functions.sum",
+      "sys"
+    ],
+    "calls": [
+      [
+        31,
+        "get_hdfs_base"
+      ],
+      [
+        37,
+        "etl_date.strftime"
+      ],
+      [
+        37,
+        "etl_date.strftime().upper"
+      ],
+      [
+        39,
+        "etl_date.strftime"
+      ],
+      [
+        40,
+        "etl_date.strftime"
+      ],
+      [
+        46,
+        "path_builder"
+      ],
+      [
+        48,
+        "print"
+      ],
+      [
+        51,
+        "log_etl"
+      ],
+      [
+        52,
+        "col"
+      ],
+      [
+        52,
+        "spark.read.format"
+      ],
+      [
+        52,
+        "spark.read.format().load"
+      ],
+      [
+        52,
+        "spark.read.format().load().filter"
+      ],
+      [
+        53,
+        "log_etl"
+      ],
+      [
+        55,
+        "log_etl"
+      ],
+      [
+        56,
+        "print"
+      ],
+      [
+        57,
+        "spark.stop"
+      ],
+      [
+        58,
+        "sys.exit"
+      ],
+      [
+        62,
+        "log_etl"
+      ],
+      [
+        63,
+        "journal_df.groupBy"
+      ],
+      [
+        63,
+        "journal_df.groupBy().agg"
+      ],
+      [
+        63,
+        "journal_df.groupBy().agg().filter"
+      ],
+      [
+        63,
+        "journal_df.groupBy().agg().filter().select"
+      ],
+      [
+        63,
+        "journal_df.groupBy().agg().filter().select().distinct"
+      ],
+      [
+        64,
+        "spark_sum"
+      ],
+      [
+        64,
+        "spark_sum().alias"
+      ],
+      [
+        65,
+        "col"
+      ],
+      [
+        69,
+        "journal_df.groupBy"
+      ],
+      [
+        69,
+        "journal_df.groupBy().agg"
+      ],
+      [
+        69,
+        "journal_df.groupBy().agg().filter"
+      ],
+      [
+        69,
+        "journal_df.groupBy().agg().filter().withColumn"
+      ],
+      [
+        69,
+        "journal_df.groupBy().agg().filter().withColumn().select"
+      ],
+      [
+        69,
+        "journal_df.groupBy().agg().filter().withColumn().select().distinct"
+      ],
+      [
+        71,
+        "spark_sum"
+      ],
+      [
+        71,
+        "spark_sum().alias"
+      ],
+      [
+        73,
+        "col"
+      ],
+      [
+        76,
+        "col"
+      ],
+      [
+        76,
+        "col().substr"
+      ],
+      [
+        81,
+        "unbalanced_journals.groupBy"
+      ],
+      [
+        81,
+        "unbalanced_journals.groupBy().agg"
+      ],
+      [
+        81,
+        "unbalanced_journals.groupBy().agg().filter"
+      ],
+      [
+        81,
+        "unbalanced_journals.groupBy().agg().filter().select"
+      ],
+      [
+        81,
+        "unbalanced_journals.groupBy().agg().filter().select().distinct"
+      ],
+      [
+        82,
+        "spark_sum"
+      ],
+      [
+        82,
+        "spark_sum().alias"
+      ],
+      [
+        83,
+        "col"
+      ],
+      [
+        86,
+        "unbalanced_journals.join"
+      ],
+      [
+        86,
+        "unbalanced_journals.join().select"
+      ],
+      [
+        92,
+        "final_unbalanced_journals.collect"
+      ],
+      [
+        94,
+        "spark.sparkContext.broadcast"
+      ],
+      [
+        95,
+        "spark.read.format"
+      ],
+      [
+        95,
+        "spark.read.format().load"
+      ],
+      [
+        95,
+        "spark.read.format().load().filter"
+      ],
+      [
+        95,
+        "spark.read.format().load().filter().select"
+      ],
+      [
+        96,
+        "col"
+      ],
+      [
+        96,
+        "col().isin"
+      ],
+      [
+        98,
+        "log_etl"
+      ],
+      [
+        100,
+        "spark.createDataFrame"
+      ],
+      [
+        101,
+        "log_etl"
+      ],
+      [
+        103,
+        "log_etl"
+      ],
+      [
+        104,
+        "print"
+      ],
+      [
+        105,
+        "spark.stop"
+      ],
+      [
+        106,
+        "sys.exit"
+      ],
+      [
+        107,
+        "print"
+      ],
+      [
+        110,
+        "log_etl"
+      ],
+      [
+        111,
+        "final_result_df.write.format"
+      ],
+      [
+        111,
+        "final_result_df.write.format().option"
+      ],
+      [
+        111,
+        "final_result_df.write.format().option().option"
+      ],
+      [
+        111,
+        "final_result_df.write.format().option().option().option"
+      ],
+      [
+        111,
+        "final_result_df.write.format().option().option().option().mode"
+      ],
+      [
+        111,
+        "final_result_df.write.format().option().option().option().mode().save"
+      ],
+      [
+        118,
+        "log_etl"
+      ],
+      [
+        121,
+        "log_etl"
+      ],
+      [
+        122,
+        "print"
+      ],
+      [
+        123,
+        "spark.stop"
+      ],
+      [
+        124,
+        "sys.exit"
+      ],
+      [
+        130,
+        "path_builder"
+      ],
+      [
+        132,
+        "print"
+      ],
+      [
+        136,
+        "col"
+      ],
+      [
+        136,
+        "spark.read.format"
+      ],
+      [
+        136,
+        "spark.read.format().load"
+      ],
+      [
+        136,
+        "spark.read.format().load().filter"
+      ],
+      [
+        138,
+        "base_df.cache"
+      ],
+      [
+        139,
+        "etl_date.strftime"
+      ],
+      [
+        140,
+        "etl_date.strftime"
+      ],
+      [
+        143,
+        "base_df.filter"
+      ],
+      [
+        143,
+        "col"
+      ],
+      [
+        143,
+        "col().isNotNull"
+      ],
+      [
+        145,
+        "base_df.filter"
+      ],
+      [
+        145,
+        "col"
+      ],
+      [
+        145,
+        "col().isNull"
+      ],
+      [
+        153,
+        "batch_df.groupBy"
+      ],
+      [
+        153,
+        "batch_df.groupBy().agg"
+      ],
+      [
+        153,
+        "batch_df.groupBy().agg().filter"
+      ],
+      [
+        153,
+        "batch_df.groupBy().agg().filter().select"
+      ],
+      [
+        153,
+        "batch_df.groupBy().agg().filter().select().distinct"
+      ],
+      [
+        154,
+        "spark_sum"
+      ],
+      [
+        154,
+        "spark_sum().alias"
+      ],
+      [
+        155,
+        "col"
+      ],
+      [
+        159,
+        "getattr"
+      ],
+      [
+        159,
+        "unbalanced_batches.collect"
+      ],
+      [
+        163,
+        "spark.read.format"
+      ],
+      [
+        163,
+        "spark.read.format().load"
+      ],
+      [
+        163,
+        "spark.read.format().load().filter"
+      ],
+      [
+        164,
+        "col"
+      ],
+      [
+        164,
+        "col().isin"
+      ],
+      [
+        168,
+        "spark.createDataFrame"
+      ],
+      [
+        176,
+        "journal_df.groupBy"
+      ],
+      [
+        176,
+        "journal_df.groupBy().agg"
+      ],
+      [
+        176,
+        "journal_df.groupBy().agg().filter"
+      ],
+      [
+        176,
+        "journal_df.groupBy().agg().filter().select"
+      ],
+      [
+        176,
+        "journal_df.groupBy().agg().filter().select().distinct"
+      ],
+      [
+        177,
+        "spark_sum"
+      ],
+      [
+        177,
+        "spark_sum().alias"
+      ],
+      [
+        178,
+        "col"
+      ],
+      [
+        182,
+        "getattr"
+      ],
+      [
+        182,
+        "unbalanced_journals.collect"
+      ],
+      [
+        186,
+        "spark.read.format"
+      ],
+      [
+        186,
+        "spark.read.format().load"
+      ],
+      [
+        186,
+        "spark.read.format().load().filter"
+      ],
+      [
+        187,
+        "col"
+      ],
+      [
+        187,
+        "col().isin"
+      ],
+      [
+        191,
+        "spark.createDataFrame"
+      ],
+      [
+        196,
+        "getattr"
+      ],
+      [
+        196,
+        "getattr"
+      ],
+      [
+        196,
+        "unbalanced_batches.collect"
+      ],
+      [
+        198,
+        "getattr"
+      ],
+      [
+        198,
+        "getattr"
+      ],
+      [
+        198,
+        "unbalanced_journals.collect"
+      ],
+      [
+        200,
+        "batch_branches.union"
+      ],
+      [
+        202,
+        "len"
+      ],
+      [
+        202,
+        "print"
+      ],
+      [
+        206,
+        "unbalanced_batches_df.cache"
+      ],
+      [
+        208,
+        "unbalanced_journals_df.cache"
+      ],
+      [
+        219,
+        "print"
+      ],
+      [
+        223,
+        "col"
+      ],
+      [
+        223,
+        "unbalanced_batches_df.filter"
+      ],
+      [
+        225,
+        "col"
+      ],
+      [
+        225,
+        "unbalanced_journals_df.filter"
+      ],
+      [
+        235,
+        "branch_batch_df.write.format"
+      ],
+      [
+        235,
+        "branch_batch_df.write.format().option"
+      ],
+      [
+        235,
+        "branch_batch_df.write.format().option().option"
+      ],
+      [
+        235,
+        "branch_batch_df.write.format().option().option().option"
+      ],
+      [
+        235,
+        "branch_batch_df.write.format().option().option().option().mode"
+      ],
+      [
+        235,
+        "branch_batch_df.write.format().option().option().option().mode().save"
+      ],
+      [
+        244,
+        "branch_journal_df.write.format"
+      ],
+      [
+        244,
+        "branch_journal_df.write.format().option"
+      ],
+      [
+        244,
+        "branch_journal_df.write.format().option().option"
+      ],
+      [
+        244,
+        "branch_journal_df.write.format().option().option().option"
+      ],
+      [
+        244,
+        "branch_journal_df.write.format().option().option().option().mode"
+      ],
+      [
+        244,
+        "branch_journal_df.write.format().option().option().option().mode().save"
+      ],
+      [
+        256,
+        "base_df.unpersist"
+      ],
+      [
+        258,
+        "unbalanced_batches_df.unpersist"
+      ],
+      [
+        260,
+        "unbalanced_journals_df.unpersist"
+      ],
+      [
+        262,
+        "print"
+      ],
+      [
+        268,
+        "create_spark_session"
+      ],
+      [
+        270,
+        "get_etl_date"
+      ],
+      [
+        274,
+        "etl_date.strftime"
+      ],
+      [
+        275,
+        "get_process_run_id"
+      ],
+      [
+        275,
+        "len"
+      ],
+      [
+        277,
+        "print"
+      ],
+      [
+        280,
+        "generate_ciba_details_report"
+      ],
+      [
+        285,
+        "main"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        1,
+        0,
+        "Import"
+      ],
+      [
+        2,
+        0,
+        "ImportFrom"
+      ],
+      [
+        3,
+        0,
+        "ImportFrom"
+      ],
+      [
+        4,
+        0,
+        "Import"
+      ],
+      [
+        5,
+        0,
+        "ImportFrom"
+      ],
+      [
+        6,
+        0,
+        "Import"
+      ],
+      [
+        7,
+        0,
+        "ImportFrom"
+      ],
+      [
+        8,
+        0,
+        "ImportFrom"
+      ],
+      [
+        9,
+        0,
+        "ImportFrom"
+      ],
+      [
+        10,
+        0,
+        "ImportFrom"
+      ],
+      [
+        11,
+        0,
+        "ImportFrom"
+      ],
+      [
+        15,
+        0,
+        "Assign "
+      ],
+      [
+        16,
+        0,
+        "Assign "
+      ],
+      [
+        19,
+        0,
+        "Assign "
+      ],
+      [
+        20,
+        0,
+        "Assign "
+      ],
+      [
+        21,
+        0,
+        "Assign "
+      ],
+      [
+        22,
+        0,
+        "Assign "
+      ],
+      [
+        23,
+        0,
+        "Assign "
+      ],
+      [
+        24,
+        0,
+        "Assign "
+      ],
+      [
+        25,
+        0,
+        "Assign "
+      ],
+      [
+        26,
+        0,
+        "Assign "
+      ],
+      [
+        29,
+        0,
+        "Assign "
+      ],
+      [
+        30,
+        0,
+        "Assign "
+      ],
+      [
+        31,
+        0,
+        "Assign get_hdfs_base"
+      ],
+      [
+        34,
+        0,
+        "Assign "
+      ],
+      [
+        36,
+        0,
+        "FunctionDef path_builder"
+      ],
+      [
+        37,
+        1,
+        "Assign etl_date.strftime().upper, etl_date.strftime"
+      ],
+      [
+        38,
+        1,
+        "Assign "
+      ],
+      [
+        39,
+        1,
+        "Assign etl_date.strftime"
+      ],
+      [
+        40,
+        1,
+        "Assign etl_date.strftime"
+      ],
+      [
+        41,
+        1,
+        "Assign "
+      ],
+      [
+        42,
+        1,
+        "Return "
+      ],
+      [
+        45,
+        0,
+        "FunctionDef generate_ciba_details_report"
+      ],
+      [
+        46,
+        1,
+        "Assign path_builder"
+      ],
+      [
+        48,
+        1,
+        "Expr print"
+      ],
+      [
+        50,
+        1,
+        "Try"
+      ],
+      [
+        51,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        52,
+        2,
+        "Assign spark.read.format().load().filter, spark.read.format().load, col, spark.read.format"
+      ],
+      [
+        53,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        54,
+        1,
+        "Exception handler"
+      ],
+      [
+        55,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        56,
+        2,
+        "Expr print"
+      ],
+      [
+        57,
+        2,
+        "Expr spark.stop"
+      ],
+      [
+        58,
+        2,
+        "Expr sys.exit"
+      ],
+      [
+        61,
+        1,
+        "Try"
+      ],
+      [
+        62,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        63,
+        2,
+        "Assign journal_df.groupBy().agg().filter().select().distinct, journal_df.groupBy().agg().filter().select, journal_df.groupBy().agg().filter, journal_df.groupBy().agg, col, spark_sum().alias, journal_df.groupBy, spark_sum"
+      ],
+      [
+        69,
+        2,
+        "Assign journal_df.groupBy().agg().filter().withColumn().select().distinct, journal_df.groupBy().agg().filter().withColumn().select, journal_df.groupBy().agg().filter().withColumn, col().substr, journal_df.groupBy().agg().filter, col, journal_df.groupBy().agg, col, spark_sum().alias, journal_df.groupBy, spark_sum"
+      ],
+      [
+        81,
+        2,
+        "Assign unbalanced_journals.groupBy().agg().filter().select().distinct, unbalanced_journals.groupBy().agg().filter().select, unbalanced_journals.groupBy().agg().filter, unbalanced_journals.groupBy().agg, col, spark_sum().alias, unbalanced_journals.groupBy, spark_sum"
+      ],
+      [
+        86,
+        2,
+        "Assign unbalanced_journals.join().select, unbalanced_journals.join"
+      ],
+      [
+        92,
+        2,
+        "Assign final_unbalanced_journals.collect"
+      ],
+      [
+        93,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        94,
+        3,
+        "Assign spark.sparkContext.broadcast"
+      ],
+      [
+        95,
+        3,
+        "Assign spark.read.format().load().filter().select, spark.read.format().load().filter, col().isin, spark.read.format().load, col, spark.read.format"
+      ],
+      [
+        98,
+        3,
+        "Expr log_etl"
+      ],
+      [
+        93,
+        2,
+        "orelse"
+      ],
+      [
+        100,
+        3,
+        "Assign spark.createDataFrame"
+      ],
+      [
+        101,
+        3,
+        "Expr log_etl"
+      ],
+      [
+        102,
+        1,
+        "Exception handler"
+      ],
+      [
+        103,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        104,
+        2,
+        "Expr print"
+      ],
+      [
+        105,
+        2,
+        "Expr spark.stop"
+      ],
+      [
+        106,
+        2,
+        "Expr sys.exit"
+      ],
+      [
+        107,
+        1,
+        "Expr print"
+      ],
+      [
+        109,
+        1,
+        "Try"
+      ],
+      [
+        110,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        111,
+        2,
+        "Expr final_result_df.write.format().option().option().option().mode().save, final_result_df.write.format().option().option().option().mode, final_result_df.write.format().option().option().option, final_result_df.write.format().option().option, final_result_df.write.format().option, final_result_df.write.format"
+      ],
+      [
+        118,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        120,
+        1,
+        "Exception handler"
+      ],
+      [
+        121,
+        2,
+        "Expr log_etl"
+      ],
+      [
+        122,
+        2,
+        "Expr print"
+      ],
+      [
+        123,
+        2,
+        "Expr spark.stop"
+      ],
+      [
+        124,
+        2,
+        "Expr sys.exit"
+      ],
+      [
+        128,
+        0,
+        "FunctionDef generate_technical_suspense_report"
+      ],
+      [
+        130,
+        1,
+        "Assign path_builder"
+      ],
+      [
+        132,
+        1,
+        "Expr print"
+      ],
+      [
+        136,
+        1,
+        "Assign spark.read.format().load().filter, spark.read.format().load, col, spark.read.format"
+      ],
+      [
+        138,
+        1,
+        "Expr base_df.cache"
+      ],
+      [
+        139,
+        1,
+        "Assign etl_date.strftime"
+      ],
+      [
+        140,
+        1,
+        "Assign etl_date.strftime"
+      ],
+      [
+        143,
+        1,
+        "Assign base_df.filter, col().isNotNull, col"
+      ],
+      [
+        145,
+        1,
+        "Assign base_df.filter, col().isNull, col"
+      ],
+      [
+        153,
+        1,
+        "Assign batch_df.groupBy().agg().filter().select().distinct, batch_df.groupBy().agg().filter().select, batch_df.groupBy().agg().filter, batch_df.groupBy().agg, col, spark_sum().alias, batch_df.groupBy, spark_sum"
+      ],
+      [
+        159,
+        1,
+        "Assign getattr, unbalanced_batches.collect"
+      ],
+      [
+        161,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        163,
+        2,
+        "Assign spark.read.format().load().filter, col().isin, spark.read.format().load, col, spark.read.format"
+      ],
+      [
+        161,
+        1,
+        "orelse"
+      ],
+      [
+        168,
+        2,
+        "Assign spark.createDataFrame"
+      ],
+      [
+        176,
+        1,
+        "Assign journal_df.groupBy().agg().filter().select().distinct, journal_df.groupBy().agg().filter().select, journal_df.groupBy().agg().filter, journal_df.groupBy().agg, col, spark_sum().alias, journal_df.groupBy, spark_sum"
+      ],
+      [
+        182,
+        1,
+        "Assign getattr, unbalanced_journals.collect"
+      ],
+      [
+        184,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        186,
+        2,
+        "Assign spark.read.format().load().filter, col().isin, spark.read.format().load, col, spark.read.format"
+      ],
+      [
+        184,
+        1,
+        "orelse"
+      ],
+      [
+        191,
+        2,
+        "Assign spark.createDataFrame"
+      ],
+      [
+        196,
+        1,
+        "Assign getattr, unbalanced_batches.collect, getattr"
+      ],
+      [
+        198,
+        1,
+        "Assign getattr, unbalanced_journals.collect, getattr"
+      ],
+      [
+        200,
+        1,
+        "Assign batch_branches.union"
+      ],
+      [
+        202,
+        1,
+        "Expr print, len"
+      ],
+      [
+        206,
+        1,
+        "Expr unbalanced_batches_df.cache"
+      ],
+      [
+        208,
+        1,
+        "Expr unbalanced_journals_df.cache"
+      ],
+      [
+        217,
+        1,
+        "For"
+      ],
+      [
+        219,
+        2,
+        "Expr print"
+      ],
+      [
+        223,
+        2,
+        "Assign unbalanced_batches_df.filter, col"
+      ],
+      [
+        225,
+        2,
+        "Assign unbalanced_journals_df.filter, col"
+      ],
+      [
+        229,
+        2,
+        "Assign "
+      ],
+      [
+        235,
+        2,
+        "Expr branch_batch_df.write.format().option().option().option().mode().save, branch_batch_df.write.format().option().option().option().mode, branch_batch_df.write.format().option().option().option, branch_batch_df.write.format().option().option, branch_batch_df.write.format().option, branch_batch_df.write.format"
+      ],
+      [
+        244,
+        2,
+        "Expr branch_journal_df.write.format().option().option().option().mode().save, branch_journal_df.write.format().option().option().option().mode, branch_journal_df.write.format().option().option().option, branch_journal_df.write.format().option().option, branch_journal_df.write.format().option, branch_journal_df.write.format"
+      ],
+      [
+        256,
+        1,
+        "Expr base_df.unpersist"
+      ],
+      [
+        258,
+        1,
+        "Expr unbalanced_batches_df.unpersist"
+      ],
+      [
+        260,
+        1,
+        "Expr unbalanced_journals_df.unpersist"
+      ],
+      [
+        262,
+        1,
+        "Expr print"
+      ],
+      [
+        266,
+        0,
+        "FunctionDef main"
+      ],
+      [
+        268,
+        1,
+        "Assign create_spark_session"
+      ],
+      [
+        270,
+        1,
+        "Assign get_etl_date"
+      ],
+      [
+        273,
+        1,
+        "Assign "
+      ],
+      [
+        274,
+        1,
+        "Assign etl_date.strftime"
+      ],
+      [
+        275,
+        1,
+        "Assign get_process_run_id, len"
+      ],
+      [
+        277,
+        1,
+        "Expr print"
+      ],
+      [
+        280,
+        1,
+        "Expr generate_ciba_details_report"
+      ],
+      [
+        284,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        285,
+        1,
+        "Expr main"
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/constants.py": {
+    "imports": [
+      "typing",
+      "typing.Final"
+    ],
+    "calls": [],
+    "classes": [
+      {
+        "name": "Process",
+        "bases": [],
+        "methods": [],
+        "attributes": []
+      }
+    ],
+    "steps": [
+      [
+        1,
+        0,
+        "ImportFrom"
+      ],
+      [
+        2,
+        0,
+        "ClassDef Process"
+      ],
+      [
+        3,
+        1,
+        "Expr "
+      ],
+      [
+        4,
+        1,
+        "AnnAssign "
+      ],
+      [
+        5,
+        1,
+        "AnnAssign "
+      ],
+      [
+        6,
+        1,
+        "AnnAssign "
+      ],
+      [
+        7,
+        1,
+        "AnnAssign "
+      ],
+      [
+        8,
+        1,
+        "AnnAssign "
+      ],
+      [
+        9,
+        1,
+        "AnnAssign "
+      ],
+      [
+        10,
+        1,
+        "AnnAssign "
+      ],
+      [
+        11,
+        1,
+        "AnnAssign "
+      ],
+      [
+        12,
+        1,
+        "AnnAssign "
+      ],
+      [
+        13,
+        1,
+        "AnnAssign "
+      ],
+      [
+        14,
+        1,
+        "AnnAssign "
+      ],
+      [
+        15,
+        1,
+        "AnnAssign "
+      ],
+      [
+        16,
+        1,
+        "AnnAssign "
+      ],
+      [
+        17,
+        1,
+        "AnnAssign "
+      ],
+      [
+        18,
+        1,
+        "AnnAssign "
+      ],
+      [
+        19,
+        1,
+        "AnnAssign "
+      ],
+      [
+        20,
+        1,
+        "AnnAssign "
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/createSpark.py": {
+    "imports": [
+      "pyspark.sql",
+      "pyspark.sql.SparkSession"
+    ],
+    "calls": [
+      [
+        8,
+        "SparkSession.builder.appName"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config().config"
+      ],
+      [
+        8,
+        "SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config().config().getOrCreate"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        1,
+        0,
+        "ImportFrom"
+      ],
+      [
+        3,
+        0,
+        "FunctionDef create_spark_session"
+      ],
+      [
+        5,
+        1,
+        "Assign "
+      ],
+      [
+        7,
+        1,
+        "Return SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config().config().getOrCreate, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config().config, SparkSession.builder.appName().config().config().config().config, SparkSession.builder.appName().config().config().config, SparkSession.builder.appName().config().config, SparkSession.builder.appName().config, SparkSession.builder.appName"
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/dateUtil.py": {
+    "imports": [
+      "common.properties",
+      "common.properties.get_jdbc_url",
+      "common.properties.get_oracle_properties"
+    ],
+    "calls": [
+      [
+        3,
+        "get_oracle_properties"
+      ],
+      [
+        6,
+        "?.split"
+      ],
+      [
+        6,
+        "oracle_url.split"
+      ],
+      [
+        9,
+        "print"
+      ],
+      [
+        10,
+        "get_fincore_date"
+      ],
+      [
+        14,
+        "get_fincore_date"
+      ],
+      [
+        20,
+        "get_jdbc_url"
+      ],
+      [
+        21,
+        "get_oracle_properties"
+      ],
+      [
+        22,
+        "spark.read.jdbc"
+      ],
+      [
+        23,
+        "df.select"
+      ],
+      [
+        23,
+        "df.select().first"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        1,
+        0,
+        "ImportFrom"
+      ],
+      [
+        3,
+        0,
+        "Assign get_oracle_properties"
+      ],
+      [
+        5,
+        0,
+        "Assign "
+      ],
+      [
+        6,
+        0,
+        "Assign ?.split, oracle_url.split"
+      ],
+      [
+        8,
+        0,
+        "FunctionDef get_etl_date"
+      ],
+      [
+        9,
+        1,
+        "Expr print"
+      ],
+      [
+        10,
+        1,
+        "Assign get_fincore_date"
+      ],
+      [
+        11,
+        1,
+        "Return "
+      ],
+      [
+        13,
+        0,
+        "FunctionDef get_user_date"
+      ],
+      [
+        14,
+        1,
+        "Assign get_fincore_date"
+      ],
+      [
+        15,
+        1,
+        "Return "
+      ],
+      [
+        18,
+        0,
+        "FunctionDef get_fincore_date"
+      ],
+      [
+        19,
+        1,
+        "Assign "
+      ],
+      [
+        20,
+        1,
+        "Assign get_jdbc_url"
+      ],
+      [
+        21,
+        1,
+        "Assign get_oracle_properties"
+      ],
+      [
+        22,
+        1,
+        "Assign spark.read.jdbc"
+      ],
+      [
+        23,
+        1,
+        "Assign df.select().first, df.select"
+      ],
+      [
+        24,
+        1,
+        "Return "
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/fileUtil.py": {
+    "imports": [
+      "common.dateUtil",
+      "common.dateUtil.get_etl_date",
+      "common.properties",
+      "common.properties.get_hdfs_base",
+      "common.properties.get_jdbc_url",
+      "common.properties.get_oracle_properties",
+      "datetime",
+      "datetime.datetime",
+      "py4j.java_gateway",
+      "py4j.java_gateway.java_import"
+    ],
+    "calls": [
+      [
+        11,
+        "get_hdfs_base"
+      ],
+      [
+        15,
+        "get_jdbc_url"
+      ],
+      [
+        16,
+        "get_oracle_properties"
+      ],
+      [
+        24,
+        "spark.read.jdbc"
+      ],
+      [
+        25,
+        "type.lower"
+      ],
+      [
+        26,
+        "df.filter"
+      ],
+      [
+        26,
+        "df.filter().select"
+      ],
+      [
+        26,
+        "df.filter().select().rdd.flatMap"
+      ],
+      [
+        26,
+        "df.filter().select().rdd.flatMap().collect"
+      ],
+      [
+        27,
+        "df.filter"
+      ],
+      [
+        27,
+        "df.filter().select"
+      ],
+      [
+        27,
+        "df.filter().select().rdd.flatMap"
+      ],
+      [
+        27,
+        "df.filter().select().rdd.flatMap().collect"
+      ],
+      [
+        29,
+        "type.lower"
+      ],
+      [
+        30,
+        "df.select"
+      ],
+      [
+        30,
+        "df.select().rdd.flatMap"
+      ],
+      [
+        30,
+        "df.select().rdd.flatMap().collect"
+      ],
+      [
+        38,
+        "get_hdfs_base"
+      ],
+      [
+        41,
+        "type.lower"
+      ],
+      [
+        52,
+        "type.lower"
+      ],
+      [
+        60,
+        "type.lower"
+      ],
+      [
+        69,
+        "type.lower"
+      ],
+      [
+        79,
+        "type.lower"
+      ],
+      [
+        80,
+        "today_str.replace"
+      ],
+      [
+        81,
+        "datetime.strptime"
+      ],
+      [
+        81,
+        "datetime.strptime().strftime"
+      ],
+      [
+        89,
+        "type.lower"
+      ],
+      [
+        90,
+        "today_str.replace"
+      ],
+      [
+        91,
+        "datetime.strptime"
+      ],
+      [
+        91,
+        "datetime.strptime().strftime"
+      ],
+      [
+        99,
+        "type.lower"
+      ],
+      [
+        100,
+        "today_str.replace"
+      ],
+      [
+        101,
+        "datetime.strptime"
+      ],
+      [
+        101,
+        "datetime.strptime().strftime"
+      ],
+      [
+        113,
+        "type.lower"
+      ],
+      [
+        123,
+        "type.lower"
+      ],
+      [
+        127,
+        "type.lower"
+      ],
+      [
+        133,
+        "type.lower"
+      ],
+      [
+        143,
+        "get_hdfs_base"
+      ],
+      [
+        144,
+        "file_type.upper"
+      ],
+      [
+        167,
+        "Exception"
+      ],
+      [
+        176,
+        "get_hdfs_base"
+      ],
+      [
+        177,
+        "get_etl_date"
+      ],
+      [
+        178,
+        "today.strftime"
+      ],
+      [
+        179,
+        "today.strftime"
+      ],
+      [
+        180,
+        "datetime.strptime"
+      ],
+      [
+        181,
+        "date_obj.strftime"
+      ],
+      [
+        182,
+        "date_obj.strftime"
+      ],
+      [
+        182,
+        "date_obj.strftime().upper"
+      ],
+      [
+        183,
+        "date_obj.strftime"
+      ],
+      [
+        185,
+        "type.lower"
+      ],
+      [
+        193,
+        "type.lower"
+      ],
+      [
+        207,
+        "df.coalesce"
+      ],
+      [
+        207,
+        "df.coalesce().write.mode"
+      ],
+      [
+        207,
+        "df.coalesce().write.mode().text"
+      ],
+      [
+        209,
+        "java_import"
+      ],
+      [
+        210,
+        "sc._jsc.hadoopConfiguration"
+      ],
+      [
+        210,
+        "sc._jvm.org.apache.hadoop.fs.FileSystem.get"
+      ],
+      [
+        211,
+        "sc._jvm.Path"
+      ],
+      [
+        212,
+        "sc._jvm.Path"
+      ],
+      [
+        213,
+        "fs.exists"
+      ],
+      [
+        214,
+        "fs.delete"
+      ],
+      [
+        215,
+        "fs.listStatus"
+      ],
+      [
+        216,
+        "status.getPath"
+      ],
+      [
+        216,
+        "status.getPath().getName"
+      ],
+      [
+        217,
+        "name.startswith"
+      ],
+      [
+        218,
+        "fs.rename"
+      ],
+      [
+        218,
+        "status.getPath"
+      ],
+      [
+        221,
+        "fs.delete"
+      ],
+      [
+        228,
+        "df.coalesce"
+      ],
+      [
+        228,
+        "df.coalesce().write.mode"
+      ],
+      [
+        228,
+        "df.coalesce().write.mode().option"
+      ],
+      [
+        228,
+        "df.coalesce().write.mode().option().option"
+      ],
+      [
+        228,
+        "df.coalesce().write.mode().option().option().options"
+      ],
+      [
+        228,
+        "df.coalesce().write.mode().option().option().options().csv"
+      ],
+      [
+        231,
+        "str"
+      ],
+      [
+        231,
+        "str().lower"
+      ],
+      [
+        240,
+        "FileSystem.get"
+      ],
+      [
+        240,
+        "sc._jsc.hadoopConfiguration"
+      ],
+      [
+        241,
+        "Path"
+      ],
+      [
+        242,
+        "Path"
+      ],
+      [
+        244,
+        "fs.exists"
+      ],
+      [
+        245,
+        "fs.delete"
+      ],
+      [
+        247,
+        "fs.listStatus"
+      ],
+      [
+        248,
+        "status.getPath"
+      ],
+      [
+        248,
+        "status.getPath().getName"
+      ],
+      [
+        249,
+        "name.startswith"
+      ],
+      [
+        250,
+        "fs.rename"
+      ],
+      [
+        250,
+        "status.getPath"
+      ],
+      [
+        253,
+        "fs.delete"
+      ],
+      [
+        261,
+        "df.coalesce"
+      ],
+      [
+        261,
+        "df.coalesce().write.mode"
+      ],
+      [
+        261,
+        "df.coalesce().write.mode().option"
+      ],
+      [
+        261,
+        "df.coalesce().write.mode().option().option"
+      ],
+      [
+        261,
+        "df.coalesce().write.mode().option().option().csv"
+      ],
+      [
+        267,
+        "str"
+      ],
+      [
+        267,
+        "str().lower"
+      ],
+      [
+        275,
+        "sc._jsc.hadoopConfiguration"
+      ],
+      [
+        275,
+        "sc._jvm.org.apache.hadoop.fs.FileSystem.get"
+      ],
+      [
+        277,
+        "sc._jvm.Path"
+      ],
+      [
+        283,
+        "filename.rsplit"
+      ],
+      [
+        295,
+        "status.getPath"
+      ],
+      [
+        297,
+        "fs.listStatus"
+      ],
+      [
+        299,
+        "status.getPath"
+      ],
+      [
+        299,
+        "status.getPath().getName"
+      ],
+      [
+        299,
+        "status.getPath().getName().startswith"
+      ],
+      [
+        303,
+        "p.getName"
+      ],
+      [
+        303,
+        "part_files.sort"
+      ],
+      [
+        307,
+        "len"
+      ],
+      [
+        311,
+        "sc._jvm.Path"
+      ],
+      [
+        313,
+        "fs.exists"
+      ],
+      [
+        315,
+        "fs.delete"
+      ],
+      [
+        317,
+        "fs.rename"
+      ],
+      [
+        323,
+        "enumerate"
+      ],
+      [
+        327,
+        "sc._jvm.Path"
+      ],
+      [
+        329,
+        "fs.exists"
+      ],
+      [
+        331,
+        "fs.delete"
+      ],
+      [
+        333,
+        "fs.rename"
+      ],
+      [
+        337,
+        "fs.delete"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        4,
+        0,
+        "ImportFrom"
+      ],
+      [
+        5,
+        0,
+        "ImportFrom"
+      ],
+      [
+        6,
+        0,
+        "ImportFrom"
+      ],
+      [
+        8,
+        0,
+        "ImportFrom"
+      ],
+      [
+        9,
+        0,
+        "ImportFrom"
+      ],
+      [
+        10,
+        0,
+        "ImportFrom"
+      ],
+      [
+        11,
+        0,
+        "Assign get_hdfs_base"
+      ],
+      [
+        14,
+        0,
+        "FunctionDef files_to_read"
+      ],
+      [
+        15,
+        1,
+        "Assign get_jdbc_url"
+      ],
+      [
+        16,
+        1,
+        "Assign get_oracle_properties"
+      ],
+      [
+        17,
+        1,
+        "Assign "
+      ],
+      [
+        24,
+        1,
+        "Assign spark.read.jdbc"
+      ],
+      [
+        25,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        26,
+        2,
+        "Assign df.filter().select().rdd.flatMap().collect, df.filter().select().rdd.flatMap, df.filter().select, df.filter"
+      ],
+      [
+        27,
+        2,
+        "Assign df.filter().select().rdd.flatMap().collect, df.filter().select().rdd.flatMap, df.filter().select, df.filter"
+      ],
+      [
+        28,
+        2,
+        "Return "
+      ],
+      [
+        25,
+        1,
+        "orelse"
+      ],
+      [
+        29,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        30,
+        3,
+        "Assign df.select().rdd.flatMap().collect, df.select().rdd.flatMap, df.select"
+      ],
+      [
+        31,
+        3,
+        "Return "
+      ],
+      [
+        29,
+        2,
+        "orelse"
+      ],
+      [
+        33,
+        3,
+        "Return "
+      ],
+      [
+        36,
+        0,
+        "FunctionDef paths_for_read"
+      ],
+      [
+        37,
+        1,
+        "Assign "
+      ],
+      [
+        38,
+        1,
+        "Assign get_hdfs_base"
+      ],
+      [
+        39,
+        1,
+        "Assign "
+      ],
+      [
+        41,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        42,
+        2,
+        "Return "
+      ],
+      [
+        52,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        53,
+        2,
+        "Return "
+      ],
+      [
+        60,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        61,
+        2,
+        "Return "
+      ],
+      [
+        69,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        70,
+        2,
+        "Return "
+      ],
+      [
+        79,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        80,
+        2,
+        "Assign today_str.replace"
+      ],
+      [
+        81,
+        2,
+        "Assign datetime.strptime().strftime, datetime.strptime"
+      ],
+      [
+        82,
+        2,
+        "Return "
+      ],
+      [
+        89,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        90,
+        2,
+        "Assign today_str.replace"
+      ],
+      [
+        91,
+        2,
+        "Assign datetime.strptime().strftime, datetime.strptime"
+      ],
+      [
+        92,
+        2,
+        "Return "
+      ],
+      [
+        99,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        100,
+        2,
+        "Assign today_str.replace"
+      ],
+      [
+        101,
+        2,
+        "Assign datetime.strptime().strftime, datetime.strptime"
+      ],
+      [
+        102,
+        2,
+        "Return "
+      ],
+      [
+        99,
+        1,
+        "orelse"
+      ],
+      [
+        110,
+        2,
+        "Return "
+      ],
+      [
+        112,
+        0,
+        "FunctionDef tables_to_read"
+      ],
+      [
+        113,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        114,
+        2,
+        "Return "
+      ],
+      [
+        123,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        124,
+        2,
+        "Return "
+      ],
+      [
+        127,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        128,
+        2,
+        "Return "
+      ],
+      [
+        133,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        134,
+        2,
+        "Return "
+      ],
+      [
+        138,
+        0,
+        "FunctionDef get_delta_path_by_file_type"
+      ],
+      [
+        139,
+        1,
+        "Expr "
+      ],
+      [
+        143,
+        1,
+        "Assign get_hdfs_base"
+      ],
+      [
+        144,
+        1,
+        "Assign file_type.upper"
+      ],
+      [
+        146,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        147,
+        2,
+        "Return "
+      ],
+      [
+        146,
+        1,
+        "orelse"
+      ],
+      [
+        149,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        150,
+        3,
+        "Return "
+      ],
+      [
+        149,
+        2,
+        "orelse"
+      ],
+      [
+        152,
+        3,
+        "If condition (see source)"
+      ],
+      [
+        153,
+        4,
+        "Return "
+      ],
+      [
+        152,
+        3,
+        "orelse"
+      ],
+      [
+        155,
+        4,
+        "If condition (see source)"
+      ],
+      [
+        156,
+        5,
+        "Return "
+      ],
+      [
+        155,
+        4,
+        "orelse"
+      ],
+      [
+        158,
+        5,
+        "If condition (see source)"
+      ],
+      [
+        159,
+        6,
+        "Return "
+      ],
+      [
+        158,
+        5,
+        "orelse"
+      ],
+      [
+        161,
+        6,
+        "If condition (see source)"
+      ],
+      [
+        162,
+        7,
+        "Return "
+      ],
+      [
+        161,
+        6,
+        "orelse"
+      ],
+      [
+        164,
+        7,
+        "If condition (see source)"
+      ],
+      [
+        165,
+        8,
+        "Return "
+      ],
+      [
+        164,
+        7,
+        "orelse"
+      ],
+      [
+        167,
+        8,
+        "Raise"
+      ],
+      [
+        175,
+        0,
+        "FunctionDef file_processing_paths"
+      ],
+      [
+        176,
+        1,
+        "Assign get_hdfs_base"
+      ],
+      [
+        177,
+        1,
+        "Assign get_etl_date"
+      ],
+      [
+        178,
+        1,
+        "Assign today.strftime"
+      ],
+      [
+        179,
+        1,
+        "Assign today.strftime"
+      ],
+      [
+        180,
+        1,
+        "Assign datetime.strptime"
+      ],
+      [
+        181,
+        1,
+        "Assign date_obj.strftime"
+      ],
+      [
+        182,
+        1,
+        "Assign date_obj.strftime().upper, date_obj.strftime"
+      ],
+      [
+        183,
+        1,
+        "Assign date_obj.strftime"
+      ],
+      [
+        185,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        187,
+        2,
+        "Return "
+      ],
+      [
+        193,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        195,
+        2,
+        "Return "
+      ],
+      [
+        203,
+        0,
+        "FunctionDef write_text_with_filename"
+      ],
+      [
+        205,
+        1,
+        "Assign "
+      ],
+      [
+        207,
+        1,
+        "Expr df.coalesce().write.mode().text, df.coalesce().write.mode, df.coalesce"
+      ],
+      [
+        208,
+        1,
+        "Assign "
+      ],
+      [
+        209,
+        1,
+        "Expr java_import"
+      ],
+      [
+        210,
+        1,
+        "Assign sc._jvm.org.apache.hadoop.fs.FileSystem.get, sc._jsc.hadoopConfiguration"
+      ],
+      [
+        211,
+        1,
+        "Assign sc._jvm.Path"
+      ],
+      [
+        212,
+        1,
+        "Assign sc._jvm.Path"
+      ],
+      [
+        213,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        214,
+        2,
+        "Expr fs.delete"
+      ],
+      [
+        215,
+        1,
+        "For"
+      ],
+      [
+        216,
+        2,
+        "Assign status.getPath().getName, status.getPath"
+      ],
+      [
+        217,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        218,
+        3,
+        "Expr fs.rename, status.getPath"
+      ],
+      [
+        219,
+        3,
+        "Break"
+      ],
+      [
+        221,
+        1,
+        "Expr fs.delete"
+      ],
+      [
+        223,
+        0,
+        "FunctionDef write_csv_with_filename"
+      ],
+      [
+        224,
+        1,
+        "Expr "
+      ],
+      [
+        225,
+        1,
+        "Assign "
+      ],
+      [
+        226,
+        1,
+        "Assign "
+      ],
+      [
+        228,
+        1,
+        "Expr df.coalesce().write.mode().option().option().options().csv, df.coalesce().write.mode().option().option().options, df.coalesce().write.mode().option().option, df.coalesce().write.mode().option, str().lower, df.coalesce().write.mode, str, df.coalesce"
+      ],
+      [
+        236,
+        1,
+        "Assign "
+      ],
+      [
+        237,
+        1,
+        "Assign "
+      ],
+      [
+        238,
+        1,
+        "Assign "
+      ],
+      [
+        240,
+        1,
+        "Assign FileSystem.get, sc._jsc.hadoopConfiguration"
+      ],
+      [
+        241,
+        1,
+        "Assign Path"
+      ],
+      [
+        242,
+        1,
+        "Assign Path"
+      ],
+      [
+        244,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        245,
+        2,
+        "Expr fs.delete"
+      ],
+      [
+        247,
+        1,
+        "For"
+      ],
+      [
+        248,
+        2,
+        "Assign status.getPath().getName, status.getPath"
+      ],
+      [
+        249,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        250,
+        3,
+        "Expr fs.rename, status.getPath"
+      ],
+      [
+        251,
+        3,
+        "Break"
+      ],
+      [
+        253,
+        1,
+        "Expr fs.delete"
+      ],
+      [
+        255,
+        0,
+        "FunctionDef write_multiple_csv_with_filename"
+      ],
+      [
+        257,
+        1,
+        "Assign "
+      ],
+      [
+        261,
+        1,
+        "Expr df.coalesce().write.mode().option().option().csv, df.coalesce().write.mode().option().option, df.coalesce().write.mode().option, str().lower, df.coalesce().write.mode, str, df.coalesce"
+      ],
+      [
+        273,
+        1,
+        "Assign "
+      ],
+      [
+        275,
+        1,
+        "Assign sc._jvm.org.apache.hadoop.fs.FileSystem.get, sc._jsc.hadoopConfiguration"
+      ],
+      [
+        277,
+        1,
+        "Assign sc._jvm.Path"
+      ],
+      [
+        281,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        283,
+        2,
+        "Assign filename.rsplit"
+      ],
+      [
+        285,
+        2,
+        "Assign "
+      ],
+      [
+        281,
+        1,
+        "orelse"
+      ],
+      [
+        289,
+        2,
+        "Assign "
+      ],
+      [
+        293,
+        1,
+        "Assign status.getPath, fs.listStatus, status.getPath().getName().startswith, status.getPath().getName, status.getPath"
+      ],
+      [
+        303,
+        1,
+        "Expr part_files.sort, p.getName"
+      ],
+      [
+        307,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        311,
+        2,
+        "Assign sc._jvm.Path"
+      ],
+      [
+        313,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        315,
+        3,
+        "Expr fs.delete"
+      ],
+      [
+        317,
+        2,
+        "Expr fs.rename"
+      ],
+      [
+        307,
+        1,
+        "orelse"
+      ],
+      [
+        323,
+        2,
+        "For"
+      ],
+      [
+        325,
+        3,
+        "Assign "
+      ],
+      [
+        327,
+        3,
+        "Assign sc._jvm.Path"
+      ],
+      [
+        329,
+        3,
+        "If condition (see source)"
+      ],
+      [
+        331,
+        4,
+        "Expr fs.delete"
+      ],
+      [
+        333,
+        3,
+        "Expr fs.rename"
+      ],
+      [
+        337,
+        1,
+        "Expr fs.delete"
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/log_etl_modified.py": {
+    "imports": [
+      "common.properties",
+      "common.properties.get_kafka_ip",
+      "common.read_write_oracle",
+      "common.read_write_oracle.write_oracle",
+      "datetime",
+      "datetime.datetime",
+      "datetime.timedelta",
+      "pyspark.sql",
+      "pyspark.sql.functions",
+      "pyspark.sql.functions.col",
+      "pyspark.sql.functions.struct",
+      "pyspark.sql.functions.to_json"
+    ],
+    "calls": [
+      [
+        30,
+        "get_kafka_ip"
+      ],
+      [
+        33,
+        "datetime.now"
+      ],
+      [
+        34,
+        "timedelta"
+      ],
+      [
+        40,
+        "int"
+      ],
+      [
+        41,
+        "str"
+      ],
+      [
+        59,
+        "spark.createDataFrame"
+      ],
+      [
+        60,
+        "insert_df.show"
+      ],
+      [
+        62,
+        "write_oracle"
+      ],
+      [
+        63,
+        "print"
+      ],
+      [
+        65,
+        "print"
+      ],
+      [
+        71,
+        "int"
+      ],
+      [
+        72,
+        "str"
+      ],
+      [
+        92,
+        "spark.createDataFrame"
+      ],
+      [
+        93,
+        "kafka_insert_df.select"
+      ],
+      [
+        94,
+        "F.lit"
+      ],
+      [
+        94,
+        "F.lit().alias"
+      ],
+      [
+        95,
+        "struct"
+      ],
+      [
+        95,
+        "to_json"
+      ],
+      [
+        95,
+        "to_json().alias"
+      ],
+      [
+        98,
+        "kafka_df.write.format"
+      ],
+      [
+        98,
+        "kafka_df.write.format().option"
+      ],
+      [
+        98,
+        "kafka_df.write.format().option().option"
+      ],
+      [
+        98,
+        "kafka_df.write.format().option().option().save"
+      ],
+      [
+        104,
+        "print"
+      ],
+      [
+        106,
+        "print"
+      ],
+      [
+        112,
+        "int"
+      ],
+      [
+        113,
+        "str"
+      ],
+      [
+        114,
+        "int"
+      ],
+      [
+        127,
+        "spark.createDataFrame"
+      ],
+      [
+        129,
+        "update_df.select"
+      ],
+      [
+        130,
+        "F.lit"
+      ],
+      [
+        130,
+        "F.lit().alias"
+      ],
+      [
+        131,
+        "struct"
+      ],
+      [
+        131,
+        "to_json"
+      ],
+      [
+        131,
+        "to_json().alias"
+      ],
+      [
+        134,
+        "kafka_update_df.write.format"
+      ],
+      [
+        134,
+        "kafka_update_df.write.format().option"
+      ],
+      [
+        134,
+        "kafka_update_df.write.format().option().option"
+      ],
+      [
+        134,
+        "kafka_update_df.write.format().option().option().save"
+      ],
+      [
+        140,
+        "print"
+      ],
+      [
+        142,
+        "print"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        1,
+        0,
+        "ImportFrom"
+      ],
+      [
+        2,
+        0,
+        "ImportFrom"
+      ],
+      [
+        3,
+        0,
+        "ImportFrom"
+      ],
+      [
+        4,
+        0,
+        "ImportFrom"
+      ],
+      [
+        5,
+        0,
+        "ImportFrom"
+      ],
+      [
+        6,
+        0,
+        "ImportFrom"
+      ],
+      [
+        8,
+        0,
+        "Assign "
+      ],
+      [
+        10,
+        0,
+        "Assign "
+      ],
+      [
+        11,
+        0,
+        "Assign "
+      ],
+      [
+        12,
+        0,
+        "Assign "
+      ],
+      [
+        15,
+        0,
+        "FunctionDef log_etl"
+      ],
+      [
+        16,
+        1,
+        "Expr "
+      ],
+      [
+        30,
+        1,
+        "Assign get_kafka_ip"
+      ],
+      [
+        32,
+        1,
+        "Assign "
+      ],
+      [
+        33,
+        1,
+        "Assign datetime.now"
+      ],
+      [
+        34,
+        1,
+        "Assign timedelta"
+      ],
+      [
+        37,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        39,
+        2,
+        "Assign int, str"
+      ],
+      [
+        49,
+        2,
+        "Assign "
+      ],
+      [
+        59,
+        2,
+        "Assign spark.createDataFrame"
+      ],
+      [
+        60,
+        2,
+        "Expr insert_df.show"
+      ],
+      [
+        61,
+        2,
+        "Try"
+      ],
+      [
+        62,
+        3,
+        "Expr write_oracle"
+      ],
+      [
+        63,
+        3,
+        "Expr print"
+      ],
+      [
+        64,
+        2,
+        "Exception handler"
+      ],
+      [
+        65,
+        3,
+        "Expr print"
+      ],
+      [
+        66,
+        3,
+        "Raise"
+      ],
+      [
+        69,
+        2,
+        "Try"
+      ],
+      [
+        70,
+        3,
+        "Assign int, str"
+      ],
+      [
+        81,
+        3,
+        "Assign "
+      ],
+      [
+        92,
+        3,
+        "Assign spark.createDataFrame"
+      ],
+      [
+        93,
+        3,
+        "Assign kafka_insert_df.select, F.lit().alias, to_json().alias, F.lit, to_json, struct"
+      ],
+      [
+        98,
+        3,
+        "Expr kafka_df.write.format().option().option().save, kafka_df.write.format().option().option, kafka_df.write.format().option, kafka_df.write.format"
+      ],
+      [
+        104,
+        3,
+        "Expr print"
+      ],
+      [
+        105,
+        2,
+        "Exception handler"
+      ],
+      [
+        106,
+        3,
+        "Expr print"
+      ],
+      [
+        37,
+        1,
+        "orelse"
+      ],
+      [
+        111,
+        2,
+        "Assign int, str, int"
+      ],
+      [
+        119,
+        2,
+        "Assign "
+      ],
+      [
+        127,
+        2,
+        "Assign spark.createDataFrame"
+      ],
+      [
+        128,
+        2,
+        "Try"
+      ],
+      [
+        129,
+        3,
+        "Assign update_df.select, F.lit().alias, to_json().alias, F.lit, to_json, struct"
+      ],
+      [
+        134,
+        3,
+        "Expr kafka_update_df.write.format().option().option().save, kafka_update_df.write.format().option().option, kafka_update_df.write.format().option, kafka_update_df.write.format"
+      ],
+      [
+        140,
+        3,
+        "Expr print"
+      ],
+      [
+        141,
+        2,
+        "Exception handler"
+      ],
+      [
+        142,
+        3,
+        "Expr print"
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/processRun.py": {
+    "imports": [
+      "common.properties",
+      "common.properties.get_jdbc_url",
+      "common.properties.get_oracle_properties",
+      "datetime",
+      "datetime.datetime",
+      "logging",
+      "os"
+    ],
+    "calls": [
+      [
+        13,
+        "datetime.strptime"
+      ],
+      [
+        13,
+        "datetime.strptime().strftime"
+      ],
+      [
+        16,
+        "ValueError"
+      ],
+      [
+        22,
+        "normalize_date"
+      ],
+      [
+        30,
+        "get_jdbc_url"
+      ],
+      [
+        31,
+        "get_oracle_properties"
+      ],
+      [
+        32,
+        "spark.read.jdbc"
+      ],
+      [
+        34,
+        "df.first"
+      ],
+      [
+        34,
+        "int"
+      ],
+      [
+        39,
+        "normalize_date"
+      ],
+      [
+        45,
+        "get_jdbc_url"
+      ],
+      [
+        46,
+        "get_oracle_properties"
+      ],
+      [
+        47,
+        "spark.read.jdbc"
+      ],
+      [
+        48,
+        "df.show"
+      ],
+      [
+        49,
+        "df.head"
+      ],
+      [
+        51,
+        "len"
+      ],
+      [
+        54,
+        "int"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        1,
+        0,
+        "Import"
+      ],
+      [
+        2,
+        0,
+        "Import"
+      ],
+      [
+        3,
+        0,
+        "ImportFrom"
+      ],
+      [
+        4,
+        0,
+        "ImportFrom"
+      ],
+      [
+        6,
+        0,
+        "FunctionDef normalize_date"
+      ],
+      [
+        7,
+        1,
+        "Expr "
+      ],
+      [
+        11,
+        1,
+        "For"
+      ],
+      [
+        12,
+        2,
+        "Try"
+      ],
+      [
+        13,
+        3,
+        "Return datetime.strptime().strftime, datetime.strptime"
+      ],
+      [
+        14,
+        2,
+        "Exception handler"
+      ],
+      [
+        15,
+        3,
+        "Pass"
+      ],
+      [
+        16,
+        1,
+        "Raise"
+      ],
+      [
+        21,
+        0,
+        "FunctionDef get_run_id"
+      ],
+      [
+        22,
+        1,
+        "Assign normalize_date"
+      ],
+      [
+        23,
+        1,
+        "Assign "
+      ],
+      [
+        30,
+        1,
+        "Assign get_jdbc_url"
+      ],
+      [
+        31,
+        1,
+        "Assign get_oracle_properties"
+      ],
+      [
+        32,
+        1,
+        "Assign spark.read.jdbc"
+      ],
+      [
+        34,
+        1,
+        "Assign int, df.first"
+      ],
+      [
+        35,
+        1,
+        "Return "
+      ],
+      [
+        37,
+        0,
+        "FunctionDef get_process_run_id"
+      ],
+      [
+        39,
+        1,
+        "Assign normalize_date"
+      ],
+      [
+        40,
+        1,
+        "Assign "
+      ],
+      [
+        45,
+        1,
+        "Assign get_jdbc_url"
+      ],
+      [
+        46,
+        1,
+        "Assign get_oracle_properties"
+      ],
+      [
+        47,
+        1,
+        "Assign spark.read.jdbc"
+      ],
+      [
+        48,
+        1,
+        "Expr df.show"
+      ],
+      [
+        49,
+        1,
+        "Assign df.head"
+      ],
+      [
+        51,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        53,
+        2,
+        "Assign "
+      ],
+      [
+        54,
+        2,
+        "Return int"
+      ],
+      [
+        56,
+        1,
+        "Return "
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/properties.py": {
+    "imports": [
+      "os"
+    ],
+    "calls": [
+      [
+        144,
+        "region.upper"
+      ],
+      [
+        148,
+        "region.upper"
+      ],
+      [
+        152,
+        "region.upper"
+      ],
+      [
+        156,
+        "region.upper"
+      ],
+      [
+        164,
+        "region.upper"
+      ],
+      [
+        191,
+        "get_kafka_ip"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        131,
+        0,
+        "Import"
+      ],
+      [
+        139,
+        0,
+        "Assign "
+      ],
+      [
+        140,
+        0,
+        "Assign "
+      ],
+      [
+        141,
+        0,
+        "Assign "
+      ],
+      [
+        142,
+        0,
+        "Assign "
+      ],
+      [
+        144,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        145,
+        1,
+        "Assign "
+      ],
+      [
+        146,
+        1,
+        "Assign "
+      ],
+      [
+        147,
+        1,
+        "Assign "
+      ],
+      [
+        148,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        149,
+        1,
+        "Assign "
+      ],
+      [
+        150,
+        1,
+        "Assign "
+      ],
+      [
+        151,
+        1,
+        "Assign "
+      ],
+      [
+        152,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        153,
+        1,
+        "Assign "
+      ],
+      [
+        154,
+        1,
+        "Assign "
+      ],
+      [
+        155,
+        1,
+        "Assign "
+      ],
+      [
+        156,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        157,
+        1,
+        "Assign "
+      ],
+      [
+        158,
+        1,
+        "Assign "
+      ],
+      [
+        159,
+        1,
+        "Assign "
+      ],
+      [
+        160,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        161,
+        1,
+        "Assign "
+      ],
+      [
+        162,
+        1,
+        "Assign "
+      ],
+      [
+        163,
+        1,
+        "Assign "
+      ],
+      [
+        164,
+        0,
+        "If condition (see source)"
+      ],
+      [
+        165,
+        1,
+        "Assign "
+      ],
+      [
+        166,
+        1,
+        "Assign "
+      ],
+      [
+        167,
+        1,
+        "Assign "
+      ],
+      [
+        172,
+        0,
+        "FunctionDef get_oracle_properties"
+      ],
+      [
+        173,
+        1,
+        "Assign "
+      ],
+      [
+        179,
+        1,
+        "Return "
+      ],
+      [
+        181,
+        0,
+        "FunctionDef get_jdbc_url"
+      ],
+      [
+        182,
+        1,
+        "Return "
+      ],
+      [
+        184,
+        0,
+        "FunctionDef get_hdfs_base"
+      ],
+      [
+        185,
+        1,
+        "Return "
+      ],
+      [
+        187,
+        0,
+        "FunctionDef get_kafka_ip"
+      ],
+      [
+        188,
+        1,
+        "If condition (see source)"
+      ],
+      [
+        189,
+        2,
+        "Return "
+      ],
+      [
+        191,
+        0,
+        "Assign get_kafka_ip"
+      ]
+    ],
+    "tables": [],
+    "states": []
+  },
+  "common/read_write_oracle.py": {
+    "imports": [
+      "common.properties",
+      "common.properties.get_oracle_properties"
+    ],
+    "calls": [
+      [
+        4,
+        "get_oracle_properties"
+      ],
+      [
+        15,
+        "spark.read.format"
+      ],
+      [
+        15,
+        "spark.read.format().option"
+      ],
+      [
+        15,
+        "spark.read.format().option().option"
+      ],
+      [
+        15,
+        "spark.read.format().option().option().option"
+      ],
+      [
+        15,
+        "spark.read.format().option().option().option().option"
+      ],
+      [
+        15,
+        "spark.read.format().option().option().option().option().option"
+      ],
+      [
+        15,
+        "spark.read.format().option().option().option().option().option().load"
+      ],
+      [
+        24,
+        "print"
+      ],
+      [
+        24,
+        "str"
+      ],
+      [
+        30,
+        "dataframe.write.format"
+      ],
+      [
+        30,
+        "dataframe.write.format().option"
+      ],
+      [
+        30,
+        "dataframe.write.format().option().option"
+      ],
+      [
+        30,
+        "dataframe.write.format().option().option().option"
+      ],
+      [
+        30,
+        "dataframe.write.format().option().option().option().option"
+      ],
+      [
+        30,
+        "dataframe.write.format().option().option().option().option().option"
+      ],
+      [
+        30,
+        "dataframe.write.format().option().option().option().option().option().mode"
+      ],
+      [
+        30,
+        "dataframe.write.format().option().option().option().option().option().mode().save"
+      ],
+      [
+        45,
+        "dataframe.write.format"
+      ],
+      [
+        45,
+        "dataframe.write.format().option"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option().option"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option().option().option"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option().option().option().option"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option().option().option().option().option"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option().option().option().option().option().mode"
+      ],
+      [
+        45,
+        "dataframe.write.format().option().option().option().option().option().option().mode().save"
+      ],
+      [
+        66,
+        "jvm.java.sql.DriverManager.getConnection"
+      ],
+      [
+        72,
+        "connection.createStatement"
+      ],
+      [
+        73,
+        "statement.executeUpdate"
+      ],
+      [
+        75,
+        "print"
+      ],
+      [
+        79,
+        "statement.close"
+      ],
+      [
+        80,
+        "connection.close"
+      ],
+      [
+        82,
+        "print"
+      ],
+      [
+        85,
+        "print"
+      ],
+      [
+        85,
+        "str"
+      ],
+      [
+        94,
+        "get_oracle_properties"
+      ],
+      [
+        98,
+        "spark._sc._gateway.jvm.java.sql.DriverManager.getConnection"
+      ],
+      [
+        100,
+        "conn.setAutoCommit"
+      ],
+      [
+        101,
+        "conn.createStatement"
+      ],
+      [
+        102,
+        "print"
+      ],
+      [
+        103,
+        "statement.executeUpdate"
+      ],
+      [
+        104,
+        "conn.commit"
+      ],
+      [
+        105,
+        "print"
+      ],
+      [
+        107,
+        "print"
+      ],
+      [
+        109,
+        "conn.rollback"
+      ],
+      [
+        110,
+        "spark.stop"
+      ],
+      [
+        114,
+        "stmt.close"
+      ],
+      [
+        116,
+        "conn.close"
+      ],
+      [
+        131,
+        "spark.read.jdbc"
+      ],
+      [
+        139,
+        "print"
+      ]
+    ],
+    "classes": [],
+    "steps": [
+      [
+        2,
+        0,
+        "ImportFrom"
+      ],
+      [
+        4,
+        0,
+        "Assign get_oracle_properties"
+      ],
+      [
+        7,
+        0,
+        "Assign "
+      ],
+      [
+        8,
+        0,
+        "Assign "
+      ],
+      [
+        9,
+        0,
+        "Assign "
+      ],
+      [
+        10,
+        0,
+        "Assign "
+      ],
+      [
+        13,
+        0,
+        "FunctionDef read_oracle"
+      ],
+      [
+        14,
+        1,
+        "Try"
+      ],
+      [
+        15,
+        2,
+        "Assign spark.read.format().option().option().option().option().option().load, spark.read.format().option().option().option().option().option, spark.read.format().option().option().option().option, spark.read.format().option().option().option, spark.read.format().option().option, spark.read.format().option, spark.read.format"
+      ],
+      [
+        22,
+        2,
+        "Return "
+      ],
+      [
+        23,
+        1,
+        "Exception handler"
+      ],
+      [
+        24,
+        2,
+        "Expr print, str"
+      ],
+      [
+        25,
+        2,
+        "Raise"
+      ],
+      [
+        28,
+        0,
+        "FunctionDef write_oracle"
+      ],
+      [
+        29,
+        1,
+        "Try"
+      ],
+      [
+        30,
+        2,
+        "Expr dataframe.write.format().option().option().option().option().option().mode().save, dataframe.write.format().option().option().option().option().option().mode, dataframe.write.format().option().option().option().option().option, dataframe.write.format().option().option().option().option, dataframe.write.format().option().option().option, dataframe.write.format().option().option, dataframe.write.format().option, dataframe.write.format"
+      ],
+      [
+        39,
+        2,
+        "Return "
+      ],
+      [
+        40,
+        1,
+        "Exception handler"
+      ],
+      [
+        41,
+        2,
+        "Return "
+      ],
+      [
+        43,
+        0,
+        "FunctionDef overwrite_oracle"
+      ],
+      [
+        44,
+        1,
+        "Try"
+      ],
+      [
+        45,
+        2,
+        "Expr dataframe.write.format().option().option().option().option().option().option().mode().save, dataframe.write.format().option().option().option().option().option().option().mode, dataframe.write.format().option().option().option().option().option().option, dataframe.write.format().option().option().option().option().option, dataframe.write.format().option().option().option().option, dataframe.write.format().option().option().option, dataframe.write.format().option().option, dataframe.write.format().option, dataframe.write.format"
+      ],
+      [
+        55,
+        2,
+        "Return "
+      ],
+      [
+        56,
+        1,
+        "Exception handler"
+      ],
+      [
+        57,
+        2,
+        "Return "
+      ],
+      [
+        62,
+        0,
+        "FunctionDef update_oracle"
+      ],
+      [
+        63,
+        1,
+        "Try"
+      ],
+      [
+        64,
+        2,
+        "Assign "
+      ],
+      [
+        66,
+        2,
+        "Assign jvm.java.sql.DriverManager.getConnection"
+      ],
+      [
+        72,
+        2,
+        "Assign connection.createStatement"
+      ],
+      [
+        73,
+        2,
+        "Assign statement.executeUpdate"
+      ],
+      [
+        75,
+        2,
+        "Expr print"
+      ],
+      [
+        79,
+        2,
+        "Expr statement.close"
+      ],
+      [
+        80,
+        2,
+        "Expr connection.close"
+      ],
+      [
+        82,
+        2,
+        "Expr print"
+      ],
+      [
+        84,
+        1,
+        "Exception handler"
+      ],
+      [
+        85,
+        2,
+        "Expr print, str"
+      ],
+      [
+        86,
+        2,
+        "Raise"
+      ],
+      [
+        90,
+        0,
+        "FunctionDef delete_table_data_by_query"
+      ],
+      [
+        91,
+        1,
+        "Assign "
+      ],
+      [
+        92,
+        1,
+        "Assign "
+      ],
+      [
+        93,
+        1,
+        "Try"
+      ],
+      [
+        94,
+        2,
+        "Assign get_oracle_properties"
+      ],
+      [
+        95,
+        2,
+        "Assign "
+      ],
+      [
+        96,
+        2,
+        "Assign "
+      ],
+      [
+        97,
+        2,
+        "Assign "
+      ],
+      [
+        98,
+        2,
+        "Assign spark._sc._gateway.jvm.java.sql.DriverManager.getConnection"
+      ],
+      [
+        100,
+        2,
+        "Expr conn.setAutoCommit"
+      ],
+      [
+        101,
+        2,
+        "Assign conn.createStatement"
+      ],
+      [
+        102,
+        2,
+        "Expr print"
+      ],
+      [
+        103,
+        2,
+        "Assign statement.executeUpdate"
+      ],
+      [
+        104,
+        2,
+        "Expr conn.commit"
+      ],
+      [
+        105,
+        2,
+        "Expr print"
+      ],
+      [
+        93,
+        1,
+        "finalbody"
+      ],
+      [
+        113,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        114,
+        3,
+        "Expr stmt.close"
+      ],
+      [
+        115,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        116,
+        3,
+        "Expr conn.close"
+      ],
+      [
+        106,
+        1,
+        "Exception handler"
+      ],
+      [
+        107,
+        2,
+        "Expr print"
+      ],
+      [
+        108,
+        2,
+        "If condition (see source)"
+      ],
+      [
+        109,
+        3,
+        "Expr conn.rollback"
+      ],
+      [
+        110,
+        2,
+        "Expr spark.stop"
+      ],
+      [
+        111,
+        2,
+        "Raise"
+      ],
+      [
+        118,
+        0,
+        "FunctionDef execute_oracle_procedures"
+      ],
+      [
+        119,
+        1,
+        "Try"
+      ],
+      [
+        120,
+        2,
+        "Assign "
+      ],
+      [
+        121,
+        2,
+        "Assign "
+      ],
+      [
+        131,
+        2,
+        "Assign spark.read.jdbc"
+      ],
+      [
+        137,
+        2,
+        "Return "
+      ],
+      [
+        138,
+        1,
+        "Exception handler"
+      ],
+      [
+        139,
+        2,
+        "Expr print"
+      ]
+    ],
+    "tables": [],
+    "states": []
+  }
+}

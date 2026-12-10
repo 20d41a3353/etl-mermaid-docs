@@ -1,0 +1,37 @@
+flowchart LR
+    N0["src/Scripts/CNTR_summary.py"]
+    N1["common/cgl_suspense_tracker.py"]
+    N2["common/constants.py"]
+    N3["common/createSpark.py"]
+    N4["common/date_converter.py"]
+    N5["common/dateUtil.py"]
+    N6["common/fileUtil.py"]
+    N7["common/log_etl_modified.py"]
+    N8["common/processRun.py"]
+    N9["common/properties.py"]
+    N10["common/read_write_oracle.py"]
+    N11["common/sql_deletion.py"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N5
+    N0 --> N6
+    N0 --> N7
+    N0 --> N8
+    N0 --> N9
+    N0 --> N10
+    N1 --> N2
+    N1 --> N3
+    N1 --> N4
+    N1 --> N5
+    N1 --> N6
+    N1 --> N8
+    N1 --> N10
+    N1 --> N11
+    N5 --> N9
+    N6 --> N5
+    N6 --> N9
+    N7 --> N9
+    N7 --> N10
+    N8 --> N9
+    N10 --> N9
+    N11 --> N9
