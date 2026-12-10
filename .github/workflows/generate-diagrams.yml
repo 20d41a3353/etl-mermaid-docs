@@ -31,28 +31,35 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
-            CHANGED_PY=$(git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" || true)
+          EXISTING_MMDS=$(find docs/diagrams -type f -name "*.mmd" 2>/dev/null || true)
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$EXISTING_MMDS" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            TARGET_PY=$(git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" || true)
           else
-            CHANGED_PY=$(git diff --name-only --diff-filter=ACMR "${{ github.event.before }}..${{ github.sha }}" -- "src/Scripts/**/*.py" "common/**/*.py" ":!docs/diagrams/**" || true)
+            CHANGED_PY=$(git diff --name-only --diff-filter=ACMR "${{ github.event.before }}..${{ github.sha }}" -- "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" ":!docs/diagrams/**" || true)
+            if [ -z "$CHANGED_PY" ]; then
+              echo "No relevant Python files changed."
+              exit 0
+            fi
+            if printf "%s\n" "$CHANGED_PY" | grep -qE "^common/"; then
+              TARGET_PY=$(
+                {
+                  printf "%s\n" "$CHANGED_PY"
+                  git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" || true
+                } | sort -u | sed '/^$/d'
+              )
+            else
+              TARGET_PY="$CHANGED_PY"
+            fi
           fi
 
-          if [ -z "$CHANGED_PY" ]; then
-            echo "No relevant Python files changed."
+          if [ -z "$TARGET_PY" ]; then
+            echo "No Python files found in src/Scripts or common."
             exit 0
           fi
 
-          if printf "%s\n" "$CHANGED_PY" | grep -qE "^common/"; then
-            TARGET_PY=$(
-              {
-                printf "%s\n" "$CHANGED_PY"
-                find src/Scripts -type f -name "*.py" 2>/dev/null || true
-              } | sort -u | sed '/^$/d'
-            )
-          else
-            TARGET_PY="$CHANGED_PY"
-          fi
-
+          echo "Generating diagrams for:"
+          printf "%s\n" "$TARGET_PY"
           python scripts/generate_mermaid.py --common-dir common docs/diagrams $TARGET_PY
 
       - name: Commit generated diagrams
@@ -60,6 +67,7 @@ jobs:
         run: |
           set -euo pipefail
 
+          git status --short
           if [ -z "$(git status --porcelain docs/diagrams)" ]; then
             echo "No diagram changes to commit."
             exit 0
