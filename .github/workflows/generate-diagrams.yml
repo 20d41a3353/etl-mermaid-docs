@@ -1,0 +1,72 @@
+name: Generate Mermaid Diagrams
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/Scripts/**/*.py"
+      - "common/**/*.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-diagrams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Detect changed Python files and generate diagrams
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            CHANGED_PY=$(git ls-files "src/Scripts/*.py" "src/Scripts/**/*.py" "common/*.py" "common/**/*.py" || true)
+          else
+            CHANGED_PY=$(git diff --name-only --diff-filter=ACMR "${{ github.event.before }}..${{ github.sha }}" -- "src/Scripts/**/*.py" "common/**/*.py" ":!docs/diagrams/**" || true)
+          fi
+
+          if [ -z "$CHANGED_PY" ]; then
+            echo "No relevant Python files changed."
+            exit 0
+          fi
+
+          if printf "%s\n" "$CHANGED_PY" | grep -qE "^common/"; then
+            TARGET_PY=$(
+              {
+                printf "%s\n" "$CHANGED_PY"
+                find src/Scripts -type f -name "*.py" 2>/dev/null || true
+              } | sort -u | sed '/^$/d'
+            )
+          else
+            TARGET_PY="$CHANGED_PY"
+          fi
+
+          python scripts/generate_mermaid.py --common-dir common docs/diagrams $TARGET_PY
+
+      - name: Commit generated diagrams
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "$(git status --porcelain docs/diagrams)" ]; then
+            echo "No diagram changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/diagrams
+          git commit -m "docs: update Mermaid diagrams [skip ci]"
+          git push
